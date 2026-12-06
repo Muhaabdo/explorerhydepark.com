@@ -816,7 +816,8 @@ function projectFaqs(p) {
     q: 'ينفع أشتري وأنا مقيم برا مصر؟',
     a: 'أيوه. فريقنا بيتابع معاك أونلاين من الحجز لحد التعاقد، والتعاقد ممكن يتم بتوكيل.',
   });
-  return faqs.concat(p.faqs);
+  // Hand-written, project-specific questions (projects-data.js → extraFaqs), after the generated V5 ones.
+  return faqs.concat(p.extraFaqs || [], p.faqs);
 }
 
 function faqSectionMarkup(faqs) {

@@ -111,6 +111,7 @@ module.exports = {
       { place: 'Wahat Road' },
       { place: '26th of July Corridor' },
       { place: 'Giza Pyramids' },
+      { place: 'Mountain View October Park', note: 'Close to the project' },
     ],
   },
 
