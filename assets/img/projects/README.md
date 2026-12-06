@@ -63,7 +63,6 @@ Accepted extensions: `.jpg`, `.jpeg`, `.png`, `.webp` (first match wins).
 - [x] `hyde-park-terraces-gallery-5.jpg` ✅ — gallery photo 5
 - [x] `hyde-park-terraces-gallery-6.jpg` ✅ — gallery photo 6
 - [x] `hyde-park-terraces-location.jpg` ✅ — map or location photo
-- [x] `hyde-park-terraces-townhouse.jpg` ✅ — Townhouse unit photo
 - [x] `hyde-park-terraces-standalone.jpg` ✅ — Standalone unit photo
 
 ## Hyde Park Tawny  (`assets/img/projects/hyde-park-tawny/`)
@@ -127,6 +126,7 @@ Accepted extensions: `.jpg`, `.jpeg`, `.png`, `.webp` (first match wins).
 - [x] `hyde-park-sea-shore-twin-house-with-roof.jpg` ✅ — Twin House with Roof unit photo
 - [x] `hyde-park-sea-shore-small-villa.jpg` ✅ — Small Villa unit photo
 - [x] `hyde-park-sea-shore-beach-medium-villa.jpg` ✅ — Beach Medium Villa unit photo
+- [x] `hyde-park-sea-shore-beach-chalet.jpg` ✅ — Beach Chalet unit photo
 
 ## Hyde Park Business District  (`assets/img/projects/hyde-park-business-district/`)
 

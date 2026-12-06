@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-11-10",
+    "lastUpdated": "2026-12-06",
     "currency": "EGP",
     "priceBasis": "Lowest available price per unit type (developer inventory export).",
     "source": "Hyde Park Sales Availability Report — available units only."
@@ -8,7 +8,7 @@
   "projects": {
     "garden-lakes": {
       "refreshed": true,
-      "availableUnits": 47,
+      "availableUnits": 52,
       "minPrice": 6800000,
       "bedrooms": [
         1,
@@ -27,7 +27,7 @@
             2,
             3
           ],
-          "count": 38
+          "count": 41
         },
         {
           "type": "Townhouse",
@@ -36,7 +36,7 @@
           "areaMin": 215.0,
           "areaMax": 215.0,
           "bedrooms": [],
-          "count": 2
+          "count": 3
         },
         {
           "type": "Twin House",
@@ -54,14 +54,14 @@
           "areaMin": 242.0,
           "areaMax": 242.0,
           "bedrooms": [],
-          "count": 3
+          "count": 4
         }
       ]
     },
     "signature": {
       "refreshed": true,
       "availableUnits": 56,
-      "minPrice": 6650000,
+      "minPrice": 6540000,
       "bedrooms": [
         1,
         2,
@@ -71,7 +71,7 @@
         {
           "type": "Apartment",
           "label": "شقق",
-          "minPrice": 6650000,
+          "minPrice": 6540000,
           "areaMin": 68.21,
           "areaMax": 148.4,
           "bedrooms": [
@@ -79,25 +79,25 @@
             2,
             3
           ],
-          "count": 40
+          "count": 44
         },
         {
           "type": "Townhouse",
           "label": "تاون هاوس",
-          "minPrice": 23940000,
+          "minPrice": 27000000,
           "areaMin": 195.0,
           "areaMax": 195.0,
           "bedrooms": [],
-          "count": 7
+          "count": 5
         },
         {
           "type": "Twin House",
           "label": "توين هاوس",
-          "minPrice": 31300000,
+          "minPrice": 32090000,
           "areaMin": 215.0,
           "areaMax": 215.0,
           "bedrooms": [],
-          "count": 5
+          "count": 3
         },
         {
           "type": "Standalone",
@@ -112,7 +112,7 @@
     },
     "hyde-central": {
       "refreshed": true,
-      "availableUnits": 99,
+      "availableUnits": 88,
       "minPrice": 6410000,
       "bedrooms": [
         1,
@@ -135,7 +135,7 @@
             4,
             5
           ],
-          "count": 74
+          "count": 65
         },
         {
           "type": "Townhouse",
@@ -144,7 +144,7 @@
           "areaMin": 212.0,
           "areaMax": 212.0,
           "bedrooms": [],
-          "count": 9
+          "count": 8
         },
         {
           "type": "Quad",
@@ -174,37 +174,35 @@
             3,
             4
           ],
-          "count": 7
+          "count": 6
         }
       ]
     },
     "hyde-new-cairo": {
       "refreshed": true,
-      "availableUnits": 30,
-      "minPrice": 10280000,
+      "availableUnits": 27,
+      "minPrice": 7060000,
       "bedrooms": [
         1,
-        2,
-        3
+        2
       ],
       "units": [
         {
           "type": "Apartment",
           "label": "شقق",
-          "minPrice": 10280000,
-          "areaMin": 78.28,
-          "areaMax": 175.94,
+          "minPrice": 7060000,
+          "areaMin": 74.9,
+          "areaMax": 123.0,
           "bedrooms": [
             1,
-            2,
-            3
+            2
           ],
-          "count": 25
+          "count": 22
         },
         {
           "type": "Standalone",
           "label": "فيلا مستقلة",
-          "minPrice": 79750000,
+          "minPrice": 80750000,
           "areaMin": 327.7,
           "areaMax": 1287.0,
           "bedrooms": [],
@@ -214,7 +212,7 @@
     },
     "seashore": {
       "refreshed": true,
-      "availableUnits": 116,
+      "availableUnits": 113,
       "minPrice": 9060000,
       "bedrooms": [
         1,
@@ -233,7 +231,7 @@
             2,
             3
           ],
-          "count": 74
+          "count": 70
         },
         {
           "type": "Standard Chalet",
@@ -290,24 +288,26 @@
           "areaMax": 385.0,
           "bedrooms": [],
           "count": 4
+        },
+        {
+          "type": "Beach Chalet",
+          "label": "شاليه شاطئ",
+          "minPrice": 22450000,
+          "areaMin": 130.0,
+          "areaMax": 130.0,
+          "bedrooms": [
+            3
+          ],
+          "count": 1
         }
       ]
     },
     "hyde-terraces": {
       "refreshed": true,
-      "availableUnits": 5,
-      "minPrice": 23400000,
+      "availableUnits": 2,
+      "minPrice": 56620000,
       "bedrooms": [],
       "units": [
-        {
-          "type": "Townhouse",
-          "label": "تاون هاوس",
-          "minPrice": 23400000,
-          "areaMin": 196.0,
-          "areaMax": 196.0,
-          "bedrooms": [],
-          "count": 3
-        },
         {
           "type": "Standalone",
           "label": "فيلا مستقلة",
@@ -356,7 +356,7 @@
     },
     "one-hyde-park": {
       "refreshed": true,
-      "availableUnits": 109,
+      "availableUnits": 159,
       "minPrice": 6870000,
       "bedrooms": [
         1,
@@ -377,18 +377,18 @@
             3,
             4
           ],
-          "count": 75
+          "count": 111
         },
         {
           "type": "Duplex",
           "label": "دوبلكس",
-          "minPrice": 17550000,
+          "minPrice": 15950000,
           "areaMin": 203.0,
           "areaMax": 208.0,
           "bedrooms": [
             3
           ],
-          "count": 6
+          "count": 14
         },
         {
           "type": "Sky Villa",
@@ -399,36 +399,36 @@
           "bedrooms": [
             3
           ],
-          "count": 8
+          "count": 7
         },
         {
           "type": "Garden Villa",
           "label": "جاردن فيلا",
-          "minPrice": 19600000,
-          "areaMin": 208.0,
-          "areaMax": 208.0,
+          "minPrice": 19060000,
+          "areaMin": 203.0,
+          "areaMax": 216.0,
           "bedrooms": [
             3
           ],
-          "count": 2
+          "count": 6
         },
         {
           "type": "Townhouse",
           "label": "تاون هاوس",
-          "minPrice": 26830000,
+          "minPrice": 26240000,
           "areaMin": 196.0,
           "areaMax": 198.0,
           "bedrooms": [],
-          "count": 6
+          "count": 9
         },
         {
           "type": "Twin House",
           "label": "توين هاوس",
-          "minPrice": 36030000,
+          "minPrice": 34390000,
           "areaMin": 218.0,
           "areaMax": 218.0,
           "bedrooms": [],
-          "count": 3
+          "count": 4
         },
         {
           "type": "Standalone",
@@ -437,13 +437,13 @@
           "areaMin": 220.0,
           "areaMax": 350.0,
           "bedrooms": [],
-          "count": 9
+          "count": 8
         }
       ]
     },
     "business-district": {
       "refreshed": true,
-      "availableUnits": 13,
+      "availableUnits": 15,
       "minPrice": 13120000,
       "bedrooms": [],
       "units": [
@@ -454,7 +454,7 @@
           "areaMin": 50.0,
           "areaMax": 144.0,
           "bedrooms": [],
-          "count": 13
+          "count": 15
         }
       ]
     }

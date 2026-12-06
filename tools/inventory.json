@@ -1,11 +1,11 @@
 {
-  "generated_from": "Sales Availability Report 2026-11-10",
+  "generated_from": "Sales Availability Report 2026-12-06",
   "projects": {
     "Business District": {
       "Office": {
         "min_price": 13120000,
         "max_price": 32480000,
-        "count": 13,
+        "count": 15,
         "bua_min": 50.0,
         "bua_max": 144.0,
         "min_unit_bua": 50.0,
@@ -18,7 +18,7 @@
       "Apartment": {
         "min_price": 6800000,
         "max_price": 25700000,
-        "count": 38,
+        "count": 41,
         "bua_min": 68.0,
         "bua_max": 154.04,
         "min_unit_bua": 71.0,
@@ -30,7 +30,7 @@
       "Standalone": {
         "min_price": 37680000,
         "max_price": 46740000,
-        "count": 3,
+        "count": 4,
         "bua_min": 242.0,
         "bua_max": 242.0,
         "min_unit_bua": 242.0,
@@ -41,7 +41,7 @@
       "Townhouse": {
         "min_price": 24440000,
         "max_price": 30480000,
-        "count": 2,
+        "count": 3,
         "bua_min": 215.0,
         "bua_max": 215.0,
         "min_unit_bua": 215.0,
@@ -65,7 +65,7 @@
       "Apartment": {
         "min_price": 6410000,
         "max_price": 16470000,
-        "count": 74,
+        "count": 65,
         "bua_min": 63.0,
         "bua_max": 178.0,
         "min_unit_bua": 70.0,
@@ -76,7 +76,7 @@
       "Duplex": {
         "min_price": 16480000,
         "max_price": 21070000,
-        "count": 7,
+        "count": 6,
         "bua_min": 185.0,
         "bua_max": 211.0,
         "min_unit_bua": 196.0,
@@ -109,7 +109,7 @@
       "Townhouse": {
         "min_price": 25580000,
         "max_price": 31940000,
-        "count": 9,
+        "count": 8,
         "bua_min": 212.0,
         "bua_max": 212.0,
         "min_unit_bua": 212.0,
@@ -122,10 +122,21 @@
       "Apartment": {
         "min_price": 9060000,
         "max_price": 20070000,
-        "count": 74,
+        "count": 70,
         "bua_min": 63.0,
         "bua_max": 138.0,
         "min_unit_bua": 67.0,
+        "finishings": [
+          "Finished"
+        ]
+      },
+      "Beach Chalet": {
+        "min_price": 22450000,
+        "max_price": 22450000,
+        "count": 1,
+        "bua_min": 130.0,
+        "bua_max": 130.0,
+        "min_unit_bua": 130.0,
         "finishings": [
           "Finished"
         ]
@@ -199,19 +210,19 @@
     },
     "Hyde Park Residential": {
       "Apartment": {
-        "min_price": 10280000,
-        "max_price": 19920000,
-        "count": 25,
-        "bua_min": 78.28,
-        "bua_max": 175.94,
-        "min_unit_bua": 78.28,
+        "min_price": 7060000,
+        "max_price": 17790000,
+        "count": 22,
+        "bua_min": 74.9,
+        "bua_max": 123.0,
+        "min_unit_bua": 74.9,
         "finishings": [
           "Core & Shell",
           "Finished"
         ]
       },
       "Standalone": {
-        "min_price": 79750000,
+        "min_price": 80750000,
         "max_price": 385000000,
         "count": 5,
         "bua_min": 327.7,
@@ -227,10 +238,21 @@
       "Clinic": {
         "min_price": 12230000,
         "max_price": 40750000,
-        "count": 11,
+        "count": 14,
         "bua_min": 51.0,
         "bua_max": 83.0,
         "min_unit_bua": 51.0,
+        "finishings": [
+          "Core & Shell"
+        ]
+      },
+      "Pharmacy": {
+        "min_price": 148520000,
+        "max_price": 148520000,
+        "count": 1,
+        "bua_min": 232.5,
+        "bua_max": 232.5,
+        "min_unit_bua": 232.5,
         "finishings": [
           "Core & Shell"
         ]
@@ -240,7 +262,7 @@
       "Apartment": {
         "min_price": 6870000,
         "max_price": 18540000,
-        "count": 75,
+        "count": 111,
         "bua_min": 73.0,
         "bua_max": 185.0,
         "min_unit_bua": 78.0,
@@ -249,23 +271,23 @@
         ]
       },
       "Duplex": {
-        "min_price": 17550000,
-        "max_price": 18160000,
-        "count": 6,
+        "min_price": 15950000,
+        "max_price": 19260000,
+        "count": 14,
         "bua_min": 203.0,
         "bua_max": 208.0,
-        "min_unit_bua": 203.0,
+        "min_unit_bua": 208.0,
         "finishings": [
           "Core & Shell"
         ]
       },
       "Garden Villa": {
-        "min_price": 19600000,
-        "max_price": 22050000,
-        "count": 2,
-        "bua_min": 208.0,
-        "bua_max": 208.0,
-        "min_unit_bua": 208.0,
+        "min_price": 19060000,
+        "max_price": 23530000,
+        "count": 6,
+        "bua_min": 203.0,
+        "bua_max": 216.0,
+        "min_unit_bua": 203.0,
         "finishings": [
           "Core & Shell"
         ]
@@ -273,7 +295,7 @@
       "Sky Villa": {
         "min_price": 23280000,
         "max_price": 25500000,
-        "count": 8,
+        "count": 7,
         "bua_min": 234.0,
         "bua_max": 270.0,
         "min_unit_bua": 267.0,
@@ -284,7 +306,7 @@
       "Standalone": {
         "min_price": 48420000,
         "max_price": 94590000,
-        "count": 9,
+        "count": 8,
         "bua_min": 220.0,
         "bua_max": 350.0,
         "min_unit_bua": 220.0,
@@ -293,9 +315,9 @@
         ]
       },
       "Townhouse": {
-        "min_price": 26830000,
-        "max_price": 35170000,
-        "count": 6,
+        "min_price": 26240000,
+        "max_price": 35430000,
+        "count": 9,
         "bua_min": 196.0,
         "bua_max": 198.0,
         "min_unit_bua": 196.0,
@@ -304,9 +326,9 @@
         ]
       },
       "Twin House": {
-        "min_price": 36030000,
-        "max_price": 38200000,
-        "count": 3,
+        "min_price": 34390000,
+        "max_price": 37520000,
+        "count": 4,
         "bua_min": 218.0,
         "bua_max": 218.0,
         "min_unit_bua": 218.0,
@@ -317,9 +339,9 @@
     },
     "Signature": {
       "Apartment": {
-        "min_price": 6650000,
+        "min_price": 6540000,
         "max_price": 17370000,
-        "count": 40,
+        "count": 44,
         "bua_min": 68.21,
         "bua_max": 148.4,
         "min_unit_bua": 68.21,
@@ -339,9 +361,9 @@
         ]
       },
       "Townhouse": {
-        "min_price": 23940000,
+        "min_price": 27000000,
         "max_price": 28600000,
-        "count": 7,
+        "count": 5,
         "bua_min": 195.0,
         "bua_max": 195.0,
         "min_unit_bua": 195.0,
@@ -350,9 +372,9 @@
         ]
       },
       "Twin House": {
-        "min_price": 31300000,
+        "min_price": 32090000,
         "max_price": 32820000,
-        "count": 5,
+        "count": 3,
         "bua_min": 215.0,
         "bua_max": 215.0,
         "min_unit_bua": 215.0,
@@ -369,17 +391,6 @@
         "bua_min": 285.0,
         "bua_max": 285.0,
         "min_unit_bua": 285.0,
-        "finishings": [
-          "Core & Shell"
-        ]
-      },
-      "Townhouse": {
-        "min_price": 23400000,
-        "max_price": 23410000,
-        "count": 3,
-        "bua_min": 196.0,
-        "bua_max": 196.0,
-        "min_unit_bua": 196.0,
         "finishings": [
           "Core & Shell"
         ]
@@ -497,15 +508,6 @@
     },
     {
       "project": "Signature",
-      "type": "Twin House",
-      "unit_name": "HPS/TW/20A",
-      "rooms": null,
-      "bua_sqm": 215.0,
-      "finishing": "Core & Shell",
-      "price": 31300000
-    },
-    {
-      "project": "Signature",
       "type": "Standalone",
       "unit_name": "HPS/SV1/23",
       "rooms": null,
@@ -539,15 +541,6 @@
       "bua_sqm": 268.0,
       "finishing": "Core & Shell",
       "price": 47850000
-    },
-    {
-      "project": "Signature",
-      "type": "Twin House",
-      "unit_name": "HPS/TW/31B",
-      "rooms": null,
-      "bua_sqm": 215.0,
-      "finishing": "Core & Shell",
-      "price": 32780000
     },
     {
       "project": "Signature",
@@ -597,29 +590,11 @@
     {
       "project": "Signature",
       "type": "Townhouse",
-      "unit_name": "HPS/6PLEX/36C",
-      "rooms": null,
-      "bua_sqm": 195.0,
-      "finishing": "Core & Shell",
-      "price": 23980000
-    },
-    {
-      "project": "Signature",
-      "type": "Townhouse",
       "unit_name": "HPS/4PLEX/37A",
       "rooms": null,
       "bua_sqm": 195.0,
       "finishing": "Core & Shell",
       "price": 27670000
-    },
-    {
-      "project": "Signature",
-      "type": "Townhouse",
-      "unit_name": "HPS/4PLEX/37C",
-      "rooms": null,
-      "bua_sqm": 195.0,
-      "finishing": "Core & Shell",
-      "price": 23940000
     },
     {
       "project": "Signature",
@@ -638,33 +613,6 @@
       "bua_sqm": 215.0,
       "finishing": "Core & Shell",
       "price": 32090000
-    },
-    {
-      "project": "Terraces",
-      "type": "Townhouse",
-      "unit_name": "HPTC1/6Plex/15D",
-      "rooms": null,
-      "bua_sqm": 196.0,
-      "finishing": "Core & Shell",
-      "price": 23400000
-    },
-    {
-      "project": "Terraces",
-      "type": "Townhouse",
-      "unit_name": "HPTC1/6Plex/16B",
-      "rooms": null,
-      "bua_sqm": 196.0,
-      "finishing": "Core & Shell",
-      "price": 23410000
-    },
-    {
-      "project": "Terraces",
-      "type": "Townhouse",
-      "unit_name": "HPTC1/6Plex/20E",
-      "rooms": null,
-      "bua_sqm": 196.0,
-      "finishing": "Core & Shell",
-      "price": 23400000
     },
     {
       "project": "Terraces",
@@ -777,6 +725,42 @@
     {
       "project": "Signature",
       "type": "Apartment",
+      "unit_name": "HPS/5A/103",
+      "rooms": 1,
+      "bua_sqm": 68.21,
+      "finishing": "Core & Shell",
+      "price": 6540000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
+      "unit_name": "HPS/5B/101",
+      "rooms": 1,
+      "bua_sqm": 68.21,
+      "finishing": "Core & Shell",
+      "price": 6540000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
+      "unit_name": "HPS/7A/G01",
+      "rooms": 3,
+      "bua_sqm": 148.4,
+      "finishing": "Core & Shell",
+      "price": 15770000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
+      "unit_name": "HPS/8A/G03",
+      "rooms": 1,
+      "bua_sqm": 68.21,
+      "finishing": "Core & Shell",
+      "price": 7360000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
       "unit_name": "HPS/8B/101",
       "rooms": 1,
       "bua_sqm": 68.21,
@@ -791,6 +775,15 @@
       "bua_sqm": 108.45,
       "finishing": "Core & Shell",
       "price": 10750000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
+      "unit_name": "HPS/10B/301",
+      "rooms": 1,
+      "bua_sqm": 68.21,
+      "finishing": "Core & Shell",
+      "price": 6710000
     },
     {
       "project": "Signature",
@@ -813,6 +806,15 @@
     {
       "project": "Signature",
       "type": "Apartment",
+      "unit_name": "HPS/11B/G03",
+      "rooms": 3,
+      "bua_sqm": 148.4,
+      "finishing": "Core & Shell",
+      "price": 16970000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
       "unit_name": "HPS/11B/201",
       "rooms": 1,
       "bua_sqm": 68.21,
@@ -822,20 +824,20 @@
     {
       "project": "Signature",
       "type": "Apartment",
+      "unit_name": "HPS/12A/203",
+      "rooms": 1,
+      "bua_sqm": 68.21,
+      "finishing": "Core & Shell",
+      "price": 7000000
+    },
+    {
+      "project": "Signature",
+      "type": "Apartment",
       "unit_name": "HPS/12B/301",
       "rooms": 1,
       "bua_sqm": 68.21,
       "finishing": "Core & Shell",
       "price": 6880000
-    },
-    {
-      "project": "Signature",
-      "type": "Apartment",
-      "unit_name": "HPS/13/G03",
-      "rooms": 3,
-      "bua_sqm": 131.0,
-      "finishing": "Core & Shell",
-      "price": 17300000
     },
     {
       "project": "Signature",
@@ -854,15 +856,6 @@
       "bua_sqm": 108.45,
       "finishing": "Core & Shell",
       "price": 12650000
-    },
-    {
-      "project": "Signature",
-      "type": "Apartment",
-      "unit_name": "HPS/15A/103",
-      "rooms": 1,
-      "bua_sqm": 68.21,
-      "finishing": "Core & Shell",
-      "price": 6650000
     },
     {
       "project": "Signature",
@@ -962,15 +955,6 @@
       "bua_sqm": 121.0,
       "finishing": "Finished",
       "price": 15400000
-    },
-    {
-      "project": "Hyde Park North",
-      "type": "Apartment",
-      "unit_name": "HPN4/WSC-6/303",
-      "rooms": 3,
-      "bua_sqm": 121.0,
-      "finishing": "Finished",
-      "price": 14530000
     },
     {
       "project": "Hyde Park North",
@@ -1164,15 +1148,6 @@
     {
       "project": "Hyde Park Central",
       "type": "Apartment",
-      "unit_name": "HPC/WR-3C/806",
-      "rooms": 3,
-      "bua_sqm": 156.0,
-      "finishing": "Core & Shell",
-      "price": 12520000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
       "unit_name": "HPC/WR-4A/806",
       "rooms": 1,
       "bua_sqm": 70.0,
@@ -1191,29 +1166,11 @@
     {
       "project": "Hyde Park Central",
       "type": "Apartment",
-      "unit_name": "HPC/WR-5C/308",
-      "rooms": 2,
-      "bua_sqm": 117.0,
-      "finishing": "Core & Shell",
-      "price": 11080000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
       "unit_name": "HPC/WR-5C/506",
       "rooms": 2,
       "bua_sqm": 102.0,
       "finishing": "Core & Shell",
       "price": 9700000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Duplex",
-      "unit_name": "HPC/WR-8B/G02",
-      "rooms": 3,
-      "bua_sqm": 185.0,
-      "finishing": "Core & Shell",
-      "price": 19190000
     },
     {
       "project": "Hyde Park Central",
@@ -1290,15 +1247,6 @@
     {
       "project": "Hyde Park Central",
       "type": "Apartment",
-      "unit_name": "HPC/WR-8B/306",
-      "rooms": 1,
-      "bua_sqm": 70.0,
-      "finishing": "Core & Shell",
-      "price": 6750000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
       "unit_name": "HPC/WR-8B/504",
       "rooms": 2,
       "bua_sqm": 102.0,
@@ -1313,15 +1261,6 @@
       "bua_sqm": 106.0,
       "finishing": "Core & Shell",
       "price": 9800000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
-      "unit_name": "HPC/WR-8B/704",
-      "rooms": 1,
-      "bua_sqm": 70.0,
-      "finishing": "Core & Shell",
-      "price": 6570000
     },
     {
       "project": "Hyde Park Central",
@@ -1349,15 +1288,6 @@
       "bua_sqm": 104.0,
       "finishing": "Core & Shell",
       "price": 12170000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
-      "unit_name": "HPC/WR-35B/404",
-      "rooms": 1,
-      "bua_sqm": 70.0,
-      "finishing": "Core & Shell",
-      "price": 7380000
     },
     {
       "project": "Hyde Park Central",
@@ -1731,11 +1661,29 @@
     {
       "project": "Hyde Park Retail",
       "type": "Clinic",
+      "unit_name": "HPC/S20-C/G01",
+      "rooms": null,
+      "bua_sqm": 53.0,
+      "finishing": "Core & Shell",
+      "price": 27000000
+    },
+    {
+      "project": "Hyde Park Retail",
+      "type": "Clinic",
       "unit_name": "HPC/S20-C/G02",
       "rooms": null,
       "bua_sqm": 51.0,
       "finishing": "Core & Shell",
       "price": 25750000
+    },
+    {
+      "project": "Hyde Park Retail",
+      "type": "Pharmacy",
+      "unit_name": "HPC/S20-C/G03",
+      "rooms": null,
+      "bua_sqm": 232.5,
+      "finishing": "Core & Shell",
+      "price": 148520000
     },
     {
       "project": "Hyde Park Retail",
@@ -1754,6 +1702,15 @@
       "bua_sqm": 81.0,
       "finishing": "Core & Shell",
       "price": 40750000
+    },
+    {
+      "project": "Hyde Park Retail",
+      "type": "Clinic",
+      "unit_name": "HPC/S20-C/201",
+      "rooms": null,
+      "bua_sqm": 59.0,
+      "finishing": "Core & Shell",
+      "price": 13940000
     },
     {
       "project": "Hyde Park Retail",
@@ -1781,6 +1738,15 @@
       "bua_sqm": 80.5,
       "finishing": "Core & Shell",
       "price": 20250000
+    },
+    {
+      "project": "Hyde Park Retail",
+      "type": "Clinic",
+      "unit_name": "HPC/S20-C/218",
+      "rooms": null,
+      "bua_sqm": 51.0,
+      "finishing": "Core & Shell",
+      "price": 12580000
     },
     {
       "project": "Hyde Park Retail",
@@ -1831,15 +1797,6 @@
       "project": "Hyde Park Central",
       "type": "Apartment",
       "unit_name": "HPC/WR-33D/G01",
-      "rooms": 3,
-      "bua_sqm": 133.0,
-      "finishing": "Core & Shell",
-      "price": 14420000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
-      "unit_name": "HPC/WR-33D/G05",
       "rooms": 3,
       "bua_sqm": 133.0,
       "finishing": "Core & Shell",
@@ -1983,6 +1940,15 @@
     {
       "project": "One Hyde Park",
       "type": "Townhouse",
+      "unit_name": "OHPC1/6PLEX/1B",
+      "rooms": null,
+      "bua_sqm": 196.0,
+      "finishing": "Core & Shell",
+      "price": 26240000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Townhouse",
       "unit_name": "OHPC1/6PLEX/2A",
       "rooms": null,
       "bua_sqm": 198.0,
@@ -2000,12 +1966,12 @@
     },
     {
       "project": "One Hyde Park",
-      "type": "Twin House",
-      "unit_name": "OHPC1/TW/5B",
+      "type": "Townhouse",
+      "unit_name": "OHPC1/4PLEX/6A",
       "rooms": null,
-      "bua_sqm": 218.0,
+      "bua_sqm": 198.0,
       "finishing": "Core & Shell",
-      "price": 38200000
+      "price": 35430000
     },
     {
       "project": "One Hyde Park",
@@ -2046,6 +2012,15 @@
     {
       "project": "One Hyde Park",
       "type": "Townhouse",
+      "unit_name": "OHPC1/6PLEX/17C",
+      "rooms": null,
+      "bua_sqm": 196.0,
+      "finishing": "Core & Shell",
+      "price": 26830000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Townhouse",
       "unit_name": "OHPC1/6PLEX/18A",
       "rooms": null,
       "bua_sqm": 198.0,
@@ -2055,20 +2030,11 @@
     {
       "project": "One Hyde Park",
       "type": "Townhouse",
-      "unit_name": "OHPC1/6PLEX/18E",
+      "unit_name": "OHPC1/6PLEX/18D",
       "rooms": null,
       "bua_sqm": 196.0,
       "finishing": "Core & Shell",
-      "price": 26830000
-    },
-    {
-      "project": "One Hyde Park",
-      "type": "Standalone",
-      "unit_name": "OHPC1/SV4/19",
-      "rooms": null,
-      "bua_sqm": 270.0,
-      "finishing": "Core & Shell",
-      "price": 55070000
+      "price": 26730000
     },
     {
       "project": "One Hyde Park",
@@ -2078,6 +2044,24 @@
       "bua_sqm": 240.0,
       "finishing": "Core & Shell",
       "price": 52240000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Twin House",
+      "unit_name": "OHPC1/TW/32B",
+      "rooms": null,
+      "bua_sqm": 218.0,
+      "finishing": "Core & Shell",
+      "price": 36630000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Twin House",
+      "unit_name": "OHPC1/TW/33B",
+      "rooms": null,
+      "bua_sqm": 218.0,
+      "finishing": "Core & Shell",
+      "price": 34390000
     },
     {
       "project": "One Hyde Park",
@@ -2144,6 +2128,24 @@
     },
     {
       "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/15A-4/7",
+      "rooms": 3,
+      "bua_sqm": 142.0,
+      "finishing": "Core & Shell",
+      "price": 13240000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/15A-6/2",
+      "rooms": 2,
+      "bua_sqm": 133.0,
+      "finishing": "Core & Shell",
+      "price": 13580000
+    },
+    {
+      "project": "One Hyde Park",
       "type": "Duplex",
       "unit_name": "OHC/15B-6/5",
       "rooms": 3,
@@ -2153,12 +2155,21 @@
     },
     {
       "project": "One Hyde Park",
-      "type": "Garden Villa",
-      "unit_name": "OHC/16B-G/3",
+      "type": "Apartment",
+      "unit_name": "OHC/15B-7/1",
+      "rooms": 2,
+      "bua_sqm": 124.0,
+      "finishing": "Core & Shell",
+      "price": 11750000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OHC/16A-2/5",
       "rooms": 3,
       "bua_sqm": 208.0,
       "finishing": "Core & Shell",
-      "price": 19600000
+      "price": 18170000
     },
     {
       "project": "One Hyde Park",
@@ -2217,6 +2228,33 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OHC/11A-G/3",
+      "rooms": 4,
+      "bua_sqm": 185.0,
+      "finishing": "Core & Shell",
+      "price": 17840000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Garden Villa",
+      "unit_name": "OHC/11A-G/4",
+      "rooms": 3,
+      "bua_sqm": 208.0,
+      "finishing": "Core & Shell",
+      "price": 21720000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/11B-G/6",
+      "rooms": 3,
+      "bua_sqm": 150.0,
+      "finishing": "Core & Shell",
+      "price": 17060000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OHC/11B-1/2",
       "rooms": 1,
       "bua_sqm": 85.0,
@@ -2235,20 +2273,11 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OHC/11A-5/4",
-      "rooms": 4,
-      "bua_sqm": 185.0,
+      "unit_name": "OCR/1B-1/2",
+      "rooms": 1,
+      "bua_sqm": 84.0,
       "finishing": "Core & Shell",
-      "price": 16200000
-    },
-    {
-      "project": "One Hyde Park",
-      "type": "Apartment",
-      "unit_name": "OCR/1A-1/1",
-      "rooms": 2,
-      "bua_sqm": 122.0,
-      "finishing": "Core & Shell",
-      "price": 9780000
+      "price": 6900000
     },
     {
       "project": "One Hyde Park",
@@ -2289,11 +2318,20 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OCR/2A-G/6",
-      "rooms": 2,
-      "bua_sqm": 120.0,
+      "unit_name": "OCR/2B-2/1",
+      "rooms": 3,
+      "bua_sqm": 157.0,
       "finishing": "Core & Shell",
-      "price": 11640000
+      "price": 12780000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OCR/2B-2/5",
+      "rooms": 3,
+      "bua_sqm": 208.0,
+      "finishing": "Core & Shell",
+      "price": 15950000
     },
     {
       "project": "One Hyde Park",
@@ -2370,20 +2408,11 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OCR/3A-2/1",
+      "unit_name": "OCR/3A-4/1",
       "rooms": 2,
       "bua_sqm": 122.0,
       "finishing": "Core & Shell",
-      "price": 9770000
-    },
-    {
-      "project": "One Hyde Park",
-      "type": "Sky Villa",
-      "unit_name": "OCR/3B-4/3",
-      "rooms": 3,
-      "bua_sqm": 267.0,
-      "finishing": "Core & Shell",
-      "price": 23860000
+      "price": 9920000
     },
     {
       "project": "One Hyde Park",
@@ -2393,6 +2422,33 @@
       "bua_sqm": 122.0,
       "finishing": "Core & Shell",
       "price": 9770000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OCR/3A-6/1",
+      "rooms": 2,
+      "bua_sqm": 122.0,
+      "finishing": "Core & Shell",
+      "price": 9540000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OCR/4A-6/2",
+      "rooms": 2,
+      "bua_sqm": 135.0,
+      "finishing": "Core & Shell",
+      "price": 12970000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OCR/5B-6/4",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 14650000
     },
     {
       "project": "One Hyde Park",
@@ -2424,15 +2480,6 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OCR/6A-1/4",
-      "rooms": 2,
-      "bua_sqm": 122.0,
-      "finishing": "Core & Shell",
-      "price": 9540000
-    },
-    {
-      "project": "One Hyde Park",
-      "type": "Apartment",
       "unit_name": "OCR/7A-G/5",
       "rooms": 1,
       "bua_sqm": 74.0,
@@ -2460,20 +2507,38 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OCR/8B-6/3",
+      "rooms": 2,
+      "bua_sqm": 133.0,
+      "finishing": "Core & Shell",
+      "price": 11050000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OCR/9B-G/7",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 17210000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OCR/9A-4/1",
+      "rooms": 2,
+      "bua_sqm": 122.0,
+      "finishing": "Core & Shell",
+      "price": 9870000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OCR/10A-3/4",
       "rooms": 2,
       "bua_sqm": 122.0,
       "finishing": "Core & Shell",
       "price": 10010000
-    },
-    {
-      "project": "One Hyde Park",
-      "type": "Apartment",
-      "unit_name": "OCR/10B-3/1",
-      "rooms": 3,
-      "bua_sqm": 157.0,
-      "finishing": "Core & Shell",
-      "price": 12970000
     },
     {
       "project": "One Hyde Park",
@@ -2496,6 +2561,15 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OCR/11B-4/5",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 12550000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OHC/1A-G/5",
       "rooms": 1,
       "bua_sqm": 74.0,
@@ -2510,6 +2584,33 @@
       "bua_sqm": 157.0,
       "finishing": "Core & Shell",
       "price": 18400000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/1B-1/1",
+      "rooms": 3,
+      "bua_sqm": 150.0,
+      "finishing": "Core & Shell",
+      "price": 13180000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/1B-1/4",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 13980000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/1B-3/3",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 14680000
     },
     {
       "project": "One Hyde Park",
@@ -2532,11 +2633,38 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OHC/1A-5/3",
+      "unit_name": "OHC/1A-5/1",
+      "rooms": 2,
+      "bua_sqm": 122.0,
+      "finishing": "Core & Shell",
+      "price": 10530000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/1B-5/3",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 14330000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/1A-6/3",
       "rooms": 2,
       "bua_sqm": 135.0,
       "finishing": "Core & Shell",
-      "price": 11820000
+      "price": 11540000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/1B-6/4",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 13980000
     },
     {
       "project": "One Hyde Park",
@@ -2546,6 +2674,33 @@
       "bua_sqm": 120.0,
       "finishing": "Core & Shell",
       "price": 10740000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/2-2/1",
+      "rooms": 2,
+      "bua_sqm": 116.0,
+      "finishing": "Core & Shell",
+      "price": 10500000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Garden Villa",
+      "unit_name": "OHC/3-G/3",
+      "rooms": 3,
+      "bua_sqm": 213.0,
+      "finishing": "Core & Shell",
+      "price": 23530000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/3-G/6",
+      "rooms": 3,
+      "bua_sqm": 170.0,
+      "finishing": "Core & Shell",
+      "price": 18490000
     },
     {
       "project": "One Hyde Park",
@@ -2564,6 +2719,15 @@
       "bua_sqm": 120.0,
       "finishing": "Core & Shell",
       "price": 10850000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/3-3/2",
+      "rooms": 3,
+      "bua_sqm": 143.0,
+      "finishing": "Core & Shell",
+      "price": 13960000
     },
     {
       "project": "One Hyde Park",
@@ -2613,6 +2777,33 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OHC/4A-2/8",
+      "rooms": 2,
+      "bua_sqm": 112.0,
+      "finishing": "Core & Shell",
+      "price": 9720000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OHC/4B-2/5",
+      "rooms": 3,
+      "bua_sqm": 203.0,
+      "finishing": "Core & Shell",
+      "price": 17730000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/4A-5/2",
+      "rooms": 3,
+      "bua_sqm": 142.0,
+      "finishing": "Core & Shell",
+      "price": 13400000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OHC/4A-9/1",
       "rooms": 3,
       "bua_sqm": 158.0,
@@ -2627,15 +2818,6 @@
       "bua_sqm": 74.0,
       "finishing": "Core & Shell",
       "price": 8160000
-    },
-    {
-      "project": "One Hyde Park",
-      "type": "Apartment",
-      "unit_name": "OHC/5A-G/7",
-      "rooms": 2,
-      "bua_sqm": 113.0,
-      "finishing": "Core & Shell",
-      "price": 12020000
     },
     {
       "project": "One Hyde Park",
@@ -2667,11 +2849,29 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OHC/5A-3/4",
+      "rooms": 1,
+      "bua_sqm": 78.0,
+      "finishing": "Core & Shell",
+      "price": 7010000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OHC/5B-4/6",
       "rooms": 3,
       "bua_sqm": 150.0,
       "finishing": "Core & Shell",
       "price": 13190000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/6A-G/3",
+      "rooms": 4,
+      "bua_sqm": 185.0,
+      "finishing": "Core & Shell",
+      "price": 18010000
     },
     {
       "project": "One Hyde Park",
@@ -2684,12 +2884,12 @@
     },
     {
       "project": "One Hyde Park",
-      "type": "Garden Villa",
-      "unit_name": "OHC/6B-G/4",
+      "type": "Duplex",
+      "unit_name": "OHC/6B-2/4",
       "rooms": 3,
       "bua_sqm": 208.0,
       "finishing": "Core & Shell",
-      "price": 22050000
+      "price": 19260000
     },
     {
       "project": "One Hyde Park",
@@ -2708,6 +2908,33 @@
       "bua_sqm": 112.0,
       "finishing": "Core & Shell",
       "price": 10010000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/6B-4/1",
+      "rooms": 3,
+      "bua_sqm": 150.0,
+      "finishing": "Core & Shell",
+      "price": 13190000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/6A-6/3",
+      "rooms": 1,
+      "bua_sqm": 78.0,
+      "finishing": "Core & Shell",
+      "price": 6970000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OHC/6B-6/5",
+      "rooms": 3,
+      "bua_sqm": 203.0,
+      "finishing": "Core & Shell",
+      "price": 18610000
     },
     {
       "project": "One Hyde Park",
@@ -2766,11 +2993,11 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OHC/9A-2/6",
-      "rooms": 2,
-      "bua_sqm": 112.0,
+      "unit_name": "OHC/9B-2/7",
+      "rooms": 3,
+      "bua_sqm": 157.0,
       "finishing": "Core & Shell",
-      "price": 9670000
+      "price": 13600000
     },
     {
       "project": "One Hyde Park",
@@ -2798,6 +3025,15 @@
       "bua_sqm": 267.0,
       "finishing": "Core & Shell",
       "price": 25360000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/9B-4/5",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 13800000
     },
     {
       "project": "One Hyde Park",
@@ -2838,6 +3074,15 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OHC/10B-4/1",
+      "rooms": 3,
+      "bua_sqm": 157.0,
+      "finishing": "Core & Shell",
+      "price": 14540000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OHC/11B-11/1",
       "rooms": 2,
       "bua_sqm": 124.0,
@@ -2847,11 +3092,29 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
-      "unit_name": "OHC/12A-G/5",
-      "rooms": 4,
-      "bua_sqm": 185.0,
+      "unit_name": "OHC/12A-7/3",
+      "rooms": 3,
+      "bua_sqm": 158.0,
       "finishing": "Core & Shell",
-      "price": 17840000
+      "price": 16030000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/13-6/6",
+      "rooms": 3,
+      "bua_sqm": 143.0,
+      "finishing": "Core & Shell",
+      "price": 13320000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Garden Villa",
+      "unit_name": "OHC/15A-G/3",
+      "rooms": 3,
+      "bua_sqm": 208.0,
+      "finishing": "Core & Shell",
+      "price": 20450000
     },
     {
       "project": "One Hyde Park",
@@ -2861,6 +3124,24 @@
       "bua_sqm": 150.0,
       "finishing": "Core & Shell",
       "price": 13400000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OHC/15A-2/3",
+      "rooms": 3,
+      "bua_sqm": 208.0,
+      "finishing": "Core & Shell",
+      "price": 17900000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/16B-4/1",
+      "rooms": 3,
+      "bua_sqm": 150.0,
+      "finishing": "Core & Shell",
+      "price": 13530000
     },
     {
       "project": "One Hyde Park",
@@ -2879,6 +3160,24 @@
       "bua_sqm": 150.0,
       "finishing": "Core & Shell",
       "price": 13140000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Garden Villa",
+      "unit_name": "OHC/17B-G/2",
+      "rooms": 3,
+      "bua_sqm": 203.0,
+      "finishing": "Core & Shell",
+      "price": 19060000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Garden Villa",
+      "unit_name": "OHC/17B-G/4",
+      "rooms": 3,
+      "bua_sqm": 210.0,
+      "finishing": "Core & Shell",
+      "price": 22480000
     },
     {
       "project": "One Hyde Park",
@@ -2901,6 +3200,33 @@
     {
       "project": "One Hyde Park",
       "type": "Apartment",
+      "unit_name": "OHC/17A-4/5",
+      "rooms": 4,
+      "bua_sqm": 185.0,
+      "finishing": "Core & Shell",
+      "price": 15970000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OHC/17B-4/2",
+      "rooms": 3,
+      "bua_sqm": 203.0,
+      "finishing": "Core & Shell",
+      "price": 17630000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/17B-5/2",
+      "rooms": 2,
+      "bua_sqm": 124.0,
+      "finishing": "Core & Shell",
+      "price": 12100000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
       "unit_name": "OHC/17A-7/3",
       "rooms": 3,
       "bua_sqm": 158.0,
@@ -2915,6 +3241,33 @@
       "bua_sqm": 158.0,
       "finishing": "Core & Shell",
       "price": 15690000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/18-4/2",
+      "rooms": 2,
+      "bua_sqm": 116.0,
+      "finishing": "Core & Shell",
+      "price": 10990000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/18-8/1",
+      "rooms": 2,
+      "bua_sqm": 116.0,
+      "finishing": "Core & Shell",
+      "price": 11160000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Garden Villa",
+      "unit_name": "OHC/19-G/3",
+      "rooms": 3,
+      "bua_sqm": 216.0,
+      "finishing": "Core & Shell",
+      "price": 21770000
     },
     {
       "project": "One Hyde Park",
@@ -2960,6 +3313,60 @@
       "bua_sqm": 208.0,
       "finishing": "Core & Shell",
       "price": 18160000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/20A-5/5",
+      "rooms": 3,
+      "bua_sqm": 142.0,
+      "finishing": "Core & Shell",
+      "price": 13080000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/20A-6/2",
+      "rooms": 2,
+      "bua_sqm": 133.0,
+      "finishing": "Core & Shell",
+      "price": 13790000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/20B-6/6",
+      "rooms": 3,
+      "bua_sqm": 150.0,
+      "finishing": "Core & Shell",
+      "price": 13630000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/20A-7/1",
+      "rooms": 1,
+      "bua_sqm": 78.0,
+      "finishing": "Core & Shell",
+      "price": 7070000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Duplex",
+      "unit_name": "OHC/20B-8/2",
+      "rooms": 3,
+      "bua_sqm": 203.0,
+      "finishing": "Core & Shell",
+      "price": 18260000
+    },
+    {
+      "project": "One Hyde Park",
+      "type": "Apartment",
+      "unit_name": "OHC/20A-9/3",
+      "rooms": 3,
+      "bua_sqm": 158.0,
+      "finishing": "Core & Shell",
+      "price": 15930000
     },
     {
       "project": "Signature",
@@ -3072,15 +3479,6 @@
     {
       "project": "Signature",
       "type": "Apartment",
-      "unit_name": "HPS/18/302",
-      "rooms": 3,
-      "bua_sqm": 132.0,
-      "finishing": "Core & Shell",
-      "price": 13430000
-    },
-    {
-      "project": "Signature",
-      "type": "Apartment",
       "unit_name": "HPS/18/303",
       "rooms": 2,
       "bua_sqm": 100.0,
@@ -3126,20 +3524,20 @@
     {
       "project": "Hyde Park Residential",
       "type": "Apartment",
-      "unit_name": "HPPW/5-5/505",
-      "rooms": 1,
-      "bua_sqm": 78.28,
-      "finishing": "Finished",
-      "price": 10280000
-    },
-    {
-      "project": "Hyde Park Residential",
-      "type": "Apartment",
       "unit_name": "HPPW/5-5/504",
       "rooms": 1,
       "bua_sqm": 78.28,
       "finishing": "Finished",
       "price": 12830000
+    },
+    {
+      "project": "Hyde Park Residential",
+      "type": "Apartment",
+      "unit_name": "HPPW/5-5/503",
+      "rooms": 2,
+      "bua_sqm": 116.0,
+      "finishing": "Finished",
+      "price": 16070000
     },
     {
       "project": "Hyde Park Residential",
@@ -3279,15 +3677,6 @@
     {
       "project": "Hyde Park Central",
       "type": "Townhouse",
-      "unit_name": "HPC/6PLEX/35E",
-      "rooms": null,
-      "bua_sqm": 212.0,
-      "finishing": "Core & Shell",
-      "price": 25820000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Townhouse",
       "unit_name": "HPC/6PLEX/34E",
       "rooms": null,
       "bua_sqm": 212.0,
@@ -3351,29 +3740,11 @@
     {
       "project": "Hyde Park Residential",
       "type": "Apartment",
-      "unit_name": "HPPW/3-5/505",
-      "rooms": 1,
-      "bua_sqm": 78.28,
-      "finishing": "Finished",
-      "price": 10280000
-    },
-    {
-      "project": "Hyde Park Residential",
-      "type": "Apartment",
       "unit_name": "HPPW/2-5/502",
       "rooms": 1,
       "bua_sqm": 78.28,
       "finishing": "Finished",
       "price": 10790000
-    },
-    {
-      "project": "Hyde Park Residential",
-      "type": "Apartment",
-      "unit_name": "HPPW/2-5/501",
-      "rooms": 2,
-      "bua_sqm": 116.15,
-      "finishing": "Finished",
-      "price": 13530000
     },
     {
       "project": "Hyde Park Residential",
@@ -3437,6 +3808,24 @@
       "bua_sqm": 75.0,
       "finishing": "Core & Shell",
       "price": 16380000
+    },
+    {
+      "project": "Business District",
+      "type": "Office",
+      "unit_name": "HPO/1A-4/419",
+      "rooms": null,
+      "bua_sqm": 75.0,
+      "finishing": "Core & Shell",
+      "price": 16380000
+    },
+    {
+      "project": "Business District",
+      "type": "Office",
+      "unit_name": "HPO/1A-4/418",
+      "rooms": null,
+      "bua_sqm": 110.0,
+      "finishing": "Core & Shell",
+      "price": 22240000
     },
     {
       "project": "Business District",
@@ -3572,15 +3961,6 @@
       "bua_sqm": 138.0,
       "finishing": "Finished",
       "price": 17610000
-    },
-    {
-      "project": "Hyde Park North",
-      "type": "Apartment",
-      "unit_name": "HPN5/LTA-48/303",
-      "rooms": 2,
-      "bua_sqm": 100.0,
-      "finishing": "Finished",
-      "price": 13340000
     },
     {
       "project": "Hyde Park North",
@@ -3900,15 +4280,6 @@
     {
       "project": "Hyde Park North",
       "type": "Apartment",
-      "unit_name": "HPN5/LTA-12/503",
-      "rooms": 2,
-      "bua_sqm": 100.0,
-      "finishing": "Finished",
-      "price": 12940000
-    },
-    {
-      "project": "Hyde Park North",
-      "type": "Apartment",
       "unit_name": "HPN5/LTA-12/502",
       "rooms": 2,
       "bua_sqm": 100.0,
@@ -3950,15 +4321,6 @@
       "bua_sqm": 96.0,
       "finishing": "Finished",
       "price": 14200000
-    },
-    {
-      "project": "Hyde Park North",
-      "type": "Apartment",
-      "unit_name": "HPN5/LTB-10/302",
-      "rooms": 1,
-      "bua_sqm": 75.0,
-      "finishing": "Finished",
-      "price": 9590000
     },
     {
       "project": "Hyde Park North",
@@ -4015,6 +4377,15 @@
       "price": 35180000
     },
     {
+      "project": "Hyde Park North",
+      "type": "Beach Chalet",
+      "unit_name": "HPN3/BCB-22/G04",
+      "rooms": 3,
+      "bua_sqm": 130.0,
+      "finishing": "Finished",
+      "price": 22450000
+    },
+    {
       "project": "Garden Lakes",
       "type": "Apartment",
       "unit_name": "GL5/9-4/403",
@@ -4026,11 +4397,29 @@
     {
       "project": "Garden Lakes",
       "type": "Apartment",
+      "unit_name": "GL5/9-4/401",
+      "rooms": 3,
+      "bua_sqm": 154.04,
+      "finishing": "Core & Shell",
+      "price": 16730000
+    },
+    {
+      "project": "Garden Lakes",
+      "type": "Apartment",
       "unit_name": "GL5/9-1/101",
       "rooms": 3,
       "bua_sqm": 154.04,
       "finishing": "Core & Shell",
       "price": 16570000
+    },
+    {
+      "project": "Garden Lakes",
+      "type": "Apartment",
+      "unit_name": "GL5/8B-4/404",
+      "rooms": 3,
+      "bua_sqm": 154.04,
+      "finishing": "Core & Shell",
+      "price": 15970000
     },
     {
       "project": "Garden Lakes",
@@ -4098,20 +4487,20 @@
     {
       "project": "Garden Lakes",
       "type": "Apartment",
-      "unit_name": "GL5/5-1/102",
-      "rooms": 2,
-      "bua_sqm": 110.0,
-      "finishing": "Core & Shell",
-      "price": 10340000
-    },
-    {
-      "project": "Garden Lakes",
-      "type": "Apartment",
       "unit_name": "GL5/4-4/402",
       "rooms": 2,
       "bua_sqm": 105.0,
       "finishing": "Core & Shell",
       "price": 10650000
+    },
+    {
+      "project": "Garden Lakes",
+      "type": "Apartment",
+      "unit_name": "GL5/4-3/301",
+      "rooms": 3,
+      "bua_sqm": 154.04,
+      "finishing": "Core & Shell",
+      "price": 17260000
     },
     {
       "project": "Garden Lakes",
@@ -4143,6 +4532,15 @@
     {
       "project": "Garden Lakes",
       "type": "Apartment",
+      "unit_name": "GL5/3A-1/103",
+      "rooms": 3,
+      "bua_sqm": 154.04,
+      "finishing": "Core & Shell",
+      "price": 15810000
+    },
+    {
+      "project": "Garden Lakes",
+      "type": "Apartment",
       "unit_name": "GL5/2-4/403",
       "rooms": 3,
       "bua_sqm": 154.04,
@@ -4161,6 +4559,15 @@
     {
       "project": "Garden Lakes",
       "type": "Townhouse",
+      "unit_name": "GL2/6PLEX/14A",
+      "rooms": null,
+      "bua_sqm": 215.0,
+      "finishing": "Core & Shell",
+      "price": 28530000
+    },
+    {
+      "project": "Garden Lakes",
+      "type": "Townhouse",
       "unit_name": "GL2/6PLEX/13E",
       "rooms": null,
       "bua_sqm": 215.0,
@@ -4175,24 +4582,6 @@
       "bua_sqm": 120.0,
       "finishing": "Core & Shell",
       "price": 14490000
-    },
-    {
-      "project": "Hyde Park Residential",
-      "type": "Apartment",
-      "unit_name": "HPG/20-2/206",
-      "rooms": 3,
-      "bua_sqm": 175.94,
-      "finishing": "Core & Shell",
-      "price": 19920000
-    },
-    {
-      "project": "Hyde Park Residential",
-      "type": "Apartment",
-      "unit_name": "HPG/20-2/203",
-      "rooms": 2,
-      "bua_sqm": 118.34,
-      "finishing": "Core & Shell",
-      "price": 14650000
     },
     {
       "project": "Hyde Park Residential",
@@ -4233,20 +4622,29 @@
     {
       "project": "Hyde Park Residential",
       "type": "Apartment",
-      "unit_name": "HPG/5A-5/502",
-      "rooms": 2,
-      "bua_sqm": 123.0,
+      "unit_name": "HPG/18B-4/404",
+      "rooms": 1,
+      "bua_sqm": 75.48,
       "finishing": "Core & Shell",
-      "price": 15020000
+      "price": 7120000
     },
     {
       "project": "Hyde Park Residential",
       "type": "Apartment",
-      "unit_name": "HPG/5B-1/103",
-      "rooms": 2,
-      "bua_sqm": 125.55,
+      "unit_name": "HPG/18B-3/304",
+      "rooms": 1,
+      "bua_sqm": 74.9,
       "finishing": "Core & Shell",
-      "price": 14600000
+      "price": 7060000
+    },
+    {
+      "project": "Hyde Park Residential",
+      "type": "Apartment",
+      "unit_name": "HPG/18B-1/104",
+      "rooms": 1,
+      "bua_sqm": 78.41,
+      "finishing": "Core & Shell",
+      "price": 7110000
     },
     {
       "project": "Garden Lakes",
@@ -4458,11 +4856,11 @@
     {
       "project": "Hyde Park Residential",
       "type": "Standalone",
-      "unit_name": "HPDC18/V/48",
+      "unit_name": "HPDC17/V/89",
       "rooms": null,
       "bua_sqm": 327.7,
       "finishing": "Core & Shell",
-      "price": 79750000
+      "price": 80750000
     },
     {
       "project": "Business District",
@@ -4575,29 +4973,11 @@
     {
       "project": "Hyde Park Central",
       "type": "Apartment",
-      "unit_name": "HPC/CR-19/801",
-      "rooms": 1,
-      "bua_sqm": 93.36,
-      "finishing": "Core & Shell",
-      "price": 10240000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
       "unit_name": "HPC/CR-19/802",
       "rooms": 1,
       "bua_sqm": 93.36,
       "finishing": "Core & Shell",
       "price": 9120000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
-      "unit_name": "HPC/CR-20/305",
-      "rooms": 2,
-      "bua_sqm": 114.28,
-      "finishing": "Core & Shell",
-      "price": 9860000
     },
     {
       "project": "Hyde Park Central",
@@ -4665,6 +5045,15 @@
     {
       "project": "Garden Lakes",
       "type": "Standalone",
+      "unit_name": "GL1/SA/30",
+      "rooms": null,
+      "bua_sqm": 242.0,
+      "finishing": "Core & Shell",
+      "price": 39530000
+    },
+    {
+      "project": "Garden Lakes",
+      "type": "Standalone",
       "unit_name": "GL1/SA/31",
       "rooms": null,
       "bua_sqm": 242.0,
@@ -4724,15 +5113,6 @@
       "bua_sqm": 101.43,
       "finishing": "Core & Shell",
       "price": 9500000
-    },
-    {
-      "project": "Hyde Park Central",
-      "type": "Apartment",
-      "unit_name": "HPC/CR-12/701",
-      "rooms": 2,
-      "bua_sqm": 111.8,
-      "finishing": "Core & Shell",
-      "price": 10510000
     },
     {
       "project": "Hyde Park Central",
