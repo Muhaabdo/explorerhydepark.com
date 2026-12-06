@@ -28,6 +28,7 @@ var DREAM_LAND_SOURCES = [
 ];
 
 module.exports = [
+  require('./articles-movement')('2026-12-06', 'hyde-park-inventory-movement-december-2026'),
   require('./articles-movement')('2026-11-10', 'hyde-park-inventory-movement-november-2026'),
   {
     slug: 'hyde-park-dream-land-october',

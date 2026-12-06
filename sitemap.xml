@@ -170,9 +170,15 @@
   </url>
   <url>
     <loc>https://www.explorerhydepark.com/articles/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.explorerhydepark.com/articles/hyde-park-inventory-movement-december-2026</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.explorerhydepark.com/articles/hyde-park-inventory-movement-november-2026</loc>
@@ -188,9 +194,15 @@
   </url>
   <url>
     <loc>https://www.explorerhydepark.com/en/articles/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.explorerhydepark.com/en/articles/hyde-park-inventory-movement-december-2026</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.explorerhydepark.com/en/articles/hyde-park-inventory-movement-november-2026</loc>

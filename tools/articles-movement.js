@@ -43,6 +43,8 @@ function segEn(s) {
   var t = TYPE_EN[s.type] || s.type;
   return s.rooms ? s.rooms + '-bedroom ' + t : t;
 }
+// Did the count go up or down? (Arabic verb for "the total went from A to B")
+function dirAr(a, b) { return b > a ? 'زاد' : b < a ? 'نزل' : 'فضل زي ما هو'; }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 module.exports = function movementArticle(date, slug) {
@@ -66,6 +68,8 @@ module.exports = function movementArticle(date, slug) {
     // Latin digits inside Arabic text use the site's number font.
     var n = function (x) { return AR ? '<bdi class="en">' + x + '</bdi>' : String(x); };
     var units = AR ? unitsAr : unitsEn, seg = AR ? segAr : segEn;
+    // Arabic unit count with the number in the site's number font ("5 وحدات", "109 وحدة", "وحدتين").
+    var nUnitsAr = function (c) { return c === 1 ? 'وحدة واحدة' : c === 2 ? 'وحدتين' : n(c) + (c >= 3 && c <= 10 ? ' وحدات' : ' وحدة'); };
     var joinList = function (items) {
       if (items.length < 2) return items.join('');
       return AR ? items.slice(0, -1).join('، ') + ' و' + items[items.length - 1]
@@ -105,7 +109,7 @@ module.exports = function movementArticle(date, slug) {
       }
       if (oneBed.length) {
         brief.push(AR
-          ? '<strong>شقق الغرفة الواحدة:</strong> خرج منها ' + n(sum(oneBed, 'left')) + ' ' + (sum(oneBed, 'entered') ? 'ونزل ' + n(sum(oneBed, 'entered')) + ' جديد' : 'ومانزلش ولا وحدة جديدة') + '، فالمتاح نزل من ' + n(sum(oneBed, 'before')) + ' لـ ' + n(sum(oneBed, 'after')) + '.'
+          ? '<strong>شقق الغرفة الواحدة:</strong> خرج منها ' + n(sum(oneBed, 'left')) + ' ' + (sum(oneBed, 'entered') ? 'ونزل ' + n(sum(oneBed, 'entered')) + ' جديد' : 'ومانزلش ولا وحدة جديدة') + '، فالمتاح ' + dirAr(sum(oneBed, 'before'), sum(oneBed, 'after')) + ' من ' + n(sum(oneBed, 'before')) + ' لـ ' + n(sum(oneBed, 'after')) + '.'
           : '<strong>One-bedroom apartments:</strong> ' + sum(oneBed, 'left') + ' left the list and ' + (sum(oneBed, 'entered') || 'none') + ' were added, taking the total from ' + sum(oneBed, 'before') + ' to ' + sum(oneBed, 'after') + '.');
       }
       brief.push(T.repriced
@@ -137,7 +141,7 @@ module.exports = function movementArticle(date, slug) {
         var apts = segs.filter(function (s) { return s.type === 'Apartment' && s.left; });
         out += '<h3>' + a(pr.slug) + '</h3>\n';
         var txt = AR
-          ? 'كان فيه ' + n(pr.before) + ' وحدة، وبقى ' + n(pr.after) + '.'
+          ? 'كان فيه ' + nUnitsAr(pr.before) + '، وبقى ' + nUnitsAr(pr.after) + '.'
           : 'It had ' + unitsEn(pr.before) + ' and now has ' + pr.after + '.';
         if (gone.length) {
           txt += AR
@@ -239,7 +243,7 @@ module.exports = function movementArticle(date, slug) {
         title: 'حركة مخزون هايد بارك في ' + weeksAr(days) + ': ' + T.left + ' وحدة خرجت من المتاح و' + T.entered + ' نزلت جديد (' + monthYear(M.to, 'ar') + ')',
         seoTitle: 'مخزون هايد بارك ' + monthYear(M.to, 'ar') + ': إيه اللي خرج من المتاح؟',
         description: 'قارنّا تقرير المتاح للبيع من المطوّر يوم ' + day(M.from, 'ar') + ' ويوم ' + day(M.to, 'ar') + ': ' + T.left + ' وحدة خرجت و' + T.entered + ' نزلت جديد. أنهي مشروع ونوع بيتحرك أسرع، وإيه اللي حصل للأسعار.',
-        lede: 'بين ' + day(M.from, 'ar') + ' و' + day(M.to, 'ar') + ' خرجت ' + T.left + ' وحدة من قائمة المتاح للبيع في مشاريع هايد بارك، ونزلت ' + T.entered + ' وحدة جديدة، فالمتاح نزل من ' + T.before + ' لـ ' + T.after + ' وحدة. المقالة دي بتوريك الحركة حصلت فين بالظبط: أنهي مشروع، وأنهي نوع وحدة، وإيه اللي اتغير في الأسعار.',
+        lede: 'بين ' + day(M.from, 'ar') + ' و' + day(M.to, 'ar') + ' خرجت ' + T.left + ' وحدة من قائمة المتاح للبيع في مشاريع هايد بارك، ونزلت ' + T.entered + ' وحدة جديدة، فالمتاح ' + dirAr(T.before, T.after) + ' من ' + T.before + ' لـ ' + T.after + ' وحدة. المقالة دي بتوريك الحركة حصلت فين بالظبط: أنهي مشروع، وأنهي نوع وحدة، وإيه اللي اتغير في الأسعار.',
         body: body,
         faqs: [
           { q: 'هل الوحدات اللي خرجت من المتاح اتباعت؟', a: 'مش بالضرورة. تقرير المطوّر بيعرض الوحدات المتاحة للبيع بس، فلما وحدة تختفي منه ده معناه إنها خرجت من المتاح: ممكن تكون اتباعت، أو اتحجزت، أو المطوّر سحبها. التقرير مش بيقول السبب.' },
