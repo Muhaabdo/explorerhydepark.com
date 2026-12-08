@@ -298,6 +298,29 @@ function movementSentenceAr(p, html) {
   return 'المتاح في ' + p.nameAr + ' كان ' + trail + '، ' + tail;
 }
 
+/* "شقق للبيع في … من …، وفلل للبيع من …" under the units heading: the buyer's own
+ * search phrases ("فلل للبيع في هايد بارك نيو كايرو"), prices from pricing.json. */
+var FOR_SALE_GROUPS = [
+  { re: /^Apartment$/, ar: 'شقق', en: 'Apartments' },
+  { re: /Duplex/, ar: 'دوبلكس', en: 'duplexes' },
+  { re: /Villa|Standalone|Town|Twin|Quad/, ar: 'فلل', en: 'villas' },
+  { re: /Chalet/, ar: 'شاليهات', en: 'chalets' },
+  { re: /Office/, ar: 'مكاتب', en: 'offices' },
+];
+function forSaleGroups(p) {
+  return FOR_SALE_GROUPS.map(function (g) {
+    var us = p.units.filter(function (u) { return g.re.test(u.name) && u.price; });
+    return us.length ? { ar: g.ar, en: g.en, price: Math.min.apply(null, us.map(function (u) { return u.price; })) } : null;
+  }).filter(Boolean);
+}
+function forSaleLineAr(p) {
+  var gs = forSaleGroups(p);
+  if (!gs.length) return '';
+  return '      <p class="pp-forsale">' + gs.map(function (g, i) {
+    return (i ? 'و' : '') + g.ar + ' للبيع' + (i ? '' : ' في ' + escapeHtml(p.nameAr)) + ' من ' + fmt(g.price) + ' جنيه';
+  }).join('، ') + '.</p>\n';
+}
+
 function movementNoteAr(p) {
   if (!p.movement) return '';
   var art = latestMovementArticle();
@@ -670,6 +693,7 @@ function unitsSectionMarkup(p) {
     '        <h2 class="pp-h2">وحدات للبيع في ' + escapeHtml(p.nameAr) + ' وأسعارها</h2>\n' +
     '        <div class="pp-tabs" role="tablist" aria-label="أنواع الوحدات" data-unit-tabs>\n' + tabs + '        </div>\n' +
     '      </div>\n' +
+    forSaleLineAr(p) +
     movementNoteAr(p) +
     panels +
     '    </div>\n' +
@@ -2346,7 +2370,7 @@ var english = require('./build-en')({
   PHONE_NUMBER: PHONE_NUMBER, OG_DEFAULT_IMAGE: OG_DEFAULT_IMAGE,
   fmt: fmt, escapeHtml: escapeHtml, uniq: uniq, findImage: findImage, thumbFor: thumbFor, cardImage: cardImage, srcsetAttr: srcsetAttr, UNIT_SIZES: UNIT_SIZES, GALLERY_SIZES: GALLERY_SIZES, imageSize: imageSize, mediaSlot: mediaSlot,
   groupsAreaRange: groupsAreaRange, budgetPresets: budgetPresets, roundBudget: roundBudget, pricingYear: pricingYear,
-  pageContextScript: pageContextScript, latestMovementArticle: latestMovementArticle, isCommercial: isCommercial, isCoreShell: isCoreShell, onlyCoreShell: onlyCoreShell, jsonLd: jsonLd, faqJsonLd: faqJsonLd, ogTagsMarkup: ogTagsMarkup, ogImageUrl: ogImageUrl,
+  pageContextScript: pageContextScript, latestMovementArticle: latestMovementArticle, isCommercial: isCommercial, isCoreShell: isCoreShell, forSaleGroups: forSaleGroups, onlyCoreShell: onlyCoreShell, jsonLd: jsonLd, faqJsonLd: faqJsonLd, ogTagsMarkup: ogTagsMarkup, ogImageUrl: ogImageUrl,
   bakeContactLinks: bakeContactLinks, assetUrl: assetUrl, writeIfChanged: writeIfChanged, areaUrl: areaUrl, heroPreload: heroPreload,
 });
 // Articles (/articles/, /en/articles/) — content in tools/articles.js.

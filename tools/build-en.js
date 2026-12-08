@@ -586,11 +586,24 @@ module.exports = function buildEnglish(h) {
       '        <h2 class="pp-h2">' + esc(p.nameEn) + ' units for sale & prices</h2>\n' +
       '        <div class="pp-tabs" role="tablist" aria-label="Unit types" data-unit-tabs>\n' + tabs + '        </div>\n' +
       '      </div>\n' +
+      forSaleLine(p) +
       movementNote(p) +
       panels +
       '    </div>\n' +
       '  </section>\n'
     );
+  }
+
+  /** "Apartments for sale in … from EGP …, villas for sale from EGP …" under the units heading. */
+  function forSaleLine(p) {
+    var gs = h.forSaleGroups(p);
+    if (!gs.length) return '';
+    var parts = gs.map(function (g, i) {
+      var noun = i ? g.en : g.en.charAt(0).toUpperCase() + g.en.slice(1);
+      return noun + ' for sale' + (i ? '' : ' in ' + esc(p.nameEn)) + ' from ' + egp(g.price);
+    });
+    var txt = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
+    return '      <p class="pp-forsale">' + txt + '.</p>\n';
   }
 
   // Same wording as the English strings in main.js (initReverseCalc).
