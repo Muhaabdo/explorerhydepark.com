@@ -72,6 +72,16 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    // Search-phrase FAQs (أسعار / الشقق / الفيلات / الوحدات المتاحة / مميزات / عيوب / مقارنة) —
+    // prices and counts are generated in build-pages.js; these are the hand-written facts.
+    keywordFaqs: true,
+    prosAr: [
+      'موقعه في التجمع السادس مباشرة على الطريق الدائري الأوسطي، ودقيقة من هايد بارك نيو كايرو.',
+      'المشروع على حوالي 220 فدان، والمخطط العام سايب حوالي 85% من الأرض مساحات مفتوحة وخضراء.',
+      'فيه تنوع في الوحدات من شقق غرفة واحدة لحد فيلات مستقلة.',
+    ],
+    consAr: [],
+    compareNoteAr: 'كلهم في القاهرة الجديدة: سنترال في التجمع السادس على الدائري الأوسطي، ووان هايد بارك كمبوند مقفول جوه هايد بارك نيو كايرو.',
   },
   // Sources (Oct 2026): followict.news (HP New Cairo = company's first project), zawya.com One Hyde Park release (Ryze Club inside HP New Cairo), Amin Serag LinkedIn post (Safa Hospitals medical plex); nawy.com/compound/38-hyde-park (Road 90, airport 20 min).
   {

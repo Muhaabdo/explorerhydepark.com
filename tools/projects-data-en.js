@@ -22,6 +22,12 @@ module.exports = {
     finishingLabelEn: 'Core & Shell',
     locationTextEn: 'Hyde Park Central is in the 6th Settlement, New Cairo, directly on the Middle Ring Road and one minute from Hyde Park New Cairo.',
     aboutEn: 'Hyde Park Central is Hyde Park’s fourth project in East Cairo, in the 6th Settlement directly on the Middle Ring Road, one minute from Hyde Park New Cairo. The project covers about 220 feddans, and the master plan leaves around 85% of the land as open and green space. In May 2026 the developer launched the Water Residences phase on 37 feddans inside the project.',
+    prosEn: [
+      'It sits in the 6th Settlement directly on the Middle Ring Road, one minute from Hyde Park New Cairo.',
+      'The project covers about 220 feddans, and the master plan leaves around 85% of the land as open and green space.',
+      'Units range from one-bedroom apartments to standalone villas.',
+    ],
+    compareNoteEn: 'All of them are in New Cairo: Hyde Park Central is in the 6th Settlement on the Middle Ring Road, and One Hyde Park is a gated compound inside Hyde Park New Cairo.',
     phases: [
       { note: 'One of the residential phases of the project.' },
       { note: 'A 37-feddan phase launched in May 2026, with down payments from 5% and installments up to 10 years, per the developer’s announcement.' },

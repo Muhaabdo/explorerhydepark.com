@@ -240,6 +240,71 @@ function uniq(list) {
 
 var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
+/** "19 أكتوبر" from "2026-10-19". */
+function dayMonthAr(isoDate) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate || '');
+  return m ? Number(m[3]) + ' ' + AR_MONTHS[Number(m[2]) - 1] : '';
+}
+
+/* Inventory movement (tools/movement/<to-date>.json, written by inventory-movement.py).
+ * movementFor(slug) chains the reports that follow each other (one's "to" = the
+ * next one's "from") and returns the project's available-unit count at each
+ * report date: { points: [{ date, count }], left, entered } — or null when the
+ * chain doesn't reach the current pricing date or has fewer than two points. */
+var MOVEMENT_DIR = path.join(__dirname, 'movement');
+var movementReports = fs.existsSync(MOVEMENT_DIR)
+  ? fs.readdirSync(MOVEMENT_DIR).filter(function (f) { return /^\d{4}-\d{2}-\d{2}\.json$/.test(f); }).sort()
+    .map(function (f) { return JSON.parse(fs.readFileSync(path.join(MOVEMENT_DIR, f), 'utf8')); })
+  : [];
+function movementFor(slug) {
+  var points = [], left = 0, entered = 0;
+  movementReports.forEach(function (m) {
+    var pr = (m.projects || []).filter(function (x) { return x.slug === slug; })[0];
+    if (!pr) { points = []; left = 0; entered = 0; return; }
+    if (!points.length || points[points.length - 1].date !== m.from) {
+      points = [{ date: m.from, count: pr.before }]; left = 0; entered = 0;
+    }
+    points.push({ date: m.to, count: pr.after });
+    left += pr.left; entered += pr.entered;
+  });
+  if (points.length < 2 || points[points.length - 1].date !== pricing.meta.lastUpdated) return null;
+  return { points: points, left: left, entered: entered };
+}
+
+/** Newest inventory-movement article ({ slug, ... }) or null — linked from the project pages. */
+function latestMovementArticle() {
+  return require('./articles').filter(function (a) { return /^hyde-park-inventory-movement-/.test(a.slug); })
+    .sort(function (a, b) { return a.published < b.published ? 1 : -1; })[0] || null;
+}
+
+/** "109 وحدة يوم 19 أكتوبر، بقى 99 يوم 10 نوفمبر، و88 يوم 6 ديسمبر" + what entered.
+ * html: numbers wrapped for the LTR number font; false → plain text (FAQ / JSON-LD). */
+function movementSentenceAr(p, html) {
+  var m = p.movement;
+  if (!m) return '';
+  var num = function (n) { return html ? '<bdi class="en">' + n + '</bdi>' : String(n); };
+  var pts = m.points;
+  var parts = pts.map(function (pt, i) {
+    var c = i === 0 ? num(pt.count) + ' وحدة' : num(pt.count);
+    return (i === 1 ? 'بقى ' : '') + c + ' يوم ' + dayMonthAr(pt.date);
+  });
+  var trail = parts.length > 2
+    ? parts.slice(0, -1).join('، ') + '، و' + parts[parts.length - 1]
+    : parts.join('، ');
+  var units = function (n) { return html ? unitsCountAr(n).replace(/\d+/, function (d) { return num(d); }) : unitsCountAr(n); };
+  var tail = m.entered === 0
+    ? 'ومنزلش أي وحدات جديدة في الفترة دي.'
+    : 'وفي الفترة دي خرج ' + units(m.left) + ' ونزل ' + units(m.entered) + ' جديدة.';
+  return 'المتاح في ' + p.nameAr + ' كان ' + trail + '، ' + tail;
+}
+
+function movementNoteAr(p) {
+  if (!p.movement) return '';
+  var art = latestMovementArticle();
+  return '      <p class="pp-movement"><i class="fa-solid fa-chart-line"></i> ' + movementSentenceAr(p, true) +
+    (art ? ' <a class="pp-link" href="/articles/' + art.slug + '">تفاصيل حركة المخزون ←</a>' : '') + '</p>\n';
+}
+
 /** "2026-08-04" → "أغسطس 2026"; empty string if the date is missing/invalid. */
 function arMonthYear(isoDate) {
   var m = /^(\d{4})-(\d{2})/.exec(isoDate || '');
@@ -401,6 +466,7 @@ function mergeProject(p) {
     areaRange: overallAreaRange(invRows, pr.units),
     galleryImages: galleryImages(p.slug),
     lastUpdatedAr: arMonthYear(pricing.meta.lastUpdated),
+    movement: movementFor(p.slug),
   });
 }
 
@@ -604,6 +670,7 @@ function unitsSectionMarkup(p) {
     '        <h2 class="pp-h2">الوحدات المتاحة</h2>\n' +
     '        <div class="pp-tabs" role="tablist" aria-label="أنواع الوحدات" data-unit-tabs>\n' + tabs + '        </div>\n' +
     '      </div>\n' +
+    movementNoteAr(p) +
     panels +
     '    </div>\n' +
     '  </section>\n'
@@ -789,9 +856,92 @@ function projectBriefAr(o) {
     (o.availableUnits ? '، والمتاح حالياً ' + unitsCountAr(o.availableUnits) : '');
 }
 
-/** New V5 questions first (spec order), then the existing generated ones. */
+/** "أ، ب، وج" */
+function listAr(items) {
+  if (items.length <= 1) return items.join('');
+  return items.slice(0, -1).join('، ') + '، و' + items[items.length - 1];
+}
+
+/** Starting price of a project's apartments (null when it has none). */
+function apartmentFrom(o) {
+  var a = (o.units || []).filter(function (u) { return u.name === 'Apartment'; })[0];
+  return a ? a.price : null;
+}
+
+/* Search-phrase questions (projects-data.js → keywordFaqs: true), worded the way
+ * people search ("أسعار كمبوند …", "عيوب كمبوند …"). Every price and count
+ * comes from pricing.json / inventory.json / tools/movement, so they update with
+ * each availability report; prosAr / consAr / compareNoteAr are hand-written facts. */
+function keywordFaqsAr(p) {
+  var asOf = 'حسب آخر تحديث لمخزون المطوّر (' + p.lastUpdatedAr + ')';
+  var plan = 'المقدم بيبدأ من ' + p.paymentPlan.downPct + '% والتقسيط لحد ' + yearsAr(p.paymentPlan.years);
+  var apt = p.units.filter(function (u) { return u.name === 'Apartment'; })[0];
+  var villas = p.units.filter(function (u) { return u.name !== 'Apartment'; });
+  var out = [];
+  out.push({
+    q: 'أسعار كمبوند ' + p.nameAr + ' ' + pricingYear(),
+    a: asOf + '، الأسعار بتبدأ من ' + fmt(p.startingPrice) + ' جنيه. أقل سعر لكل نوع: ' +
+      listAr(p.units.map(function (u) { return u.nameAr + ' من ' + fmt(u.price) + ' جنيه'; })) + '. ' + plan + '.',
+  });
+  if (apt) {
+    var groups = (apt.groups || []).filter(function (g) { return g.rooms != null; });
+    if (groups.length) {
+      out.push({
+        q: 'أسعار الشقق في ' + p.nameAr,
+        a: listAr(groups.map(function (g) {
+          return 'شقة ' + roomsAr(g.rooms) + ' من ' + fmt(g.minPrice) + ' جنيه (' + formatArea(g.areaMin, g.areaMax) + '، متاح ' + unitsCountAr(g.count) + ')';
+        })) + '. ' + asOf + '.',
+      });
+    }
+  }
+  if (villas.length) {
+    out.push({
+      q: 'أسعار الفيلات في ' + p.nameAr,
+      a: listAr(villas.map(function (u) {
+        return u.nameAr + ' من ' + fmt(u.price) + ' جنيه (' + u.area + '، متاح ' + unitsCountAr(u.count) + ')';
+      })) + '. ' + asOf + '.',
+    });
+  }
+  out.push({
+    q: 'الوحدات المتاحة في ' + p.nameAr,
+    a: 'المتاح دلوقتي ' + unitsCountAr(p.availableUnits) + ': ' +
+      listAr(p.units.map(function (u) { return u.nameAr + ' (' + u.count + ')'; })) + '.' +
+      (p.movement ? ' ' + movementSentenceAr(p, false) : ''),
+  });
+  if (p.prosAr && p.prosAr.length) {
+    out.push({ q: 'مميزات كمبوند ' + p.nameAr, a: p.prosAr.join(' ') + ' و' + plan + '.' });
+  }
+  var cons = [];
+  if (onlyCoreShell(p)) cons.push('كل الوحدات المتاحة كور آند شل، فلازم تحسب تكلفة التشطيب فوق سعر الوحدة.');
+  var mv = p.movement;
+  if (mv && mv.points[mv.points.length - 1].count < mv.points[0].count) {
+    cons.push('المتاح بيقل: نزل من ' + unitsCountAr(mv.points[0].count) + ' يوم ' + dayMonthAr(mv.points[0].date) + ' لـ ' +
+      unitsCountAr(mv.points[mv.points.length - 1].count) + '، فاختيارات الدور والمساحة بتقل.');
+  }
+  var standalone = p.units.filter(function (u) { return u.name === 'Standalone'; })[0];
+  if (standalone && standalone.count <= 3) cons.push('الفيلات المستقلة المتاح منها ' + unitsCountAr(standalone.count) + ' بس.');
+  cons = cons.concat(p.consAr || []);
+  if (cons.length) out.push({ q: 'عيوب كمبوند ' + p.nameAr, a: cons.join(' ') });
+  var others = p.sameAreaAll || [];
+  if (others.length) {
+    out.push({
+      q: p.nameAr + ' ولا ' + others.map(function (o) { return o.nameAr; }).join(' ولا ') + '؟',
+      a: (p.compareNoteAr ? p.compareNoteAr + ' ' : '') + [p].concat(others).map(function (o) {
+        var from = apartmentFrom(o);
+        return o.nameAr + ': ' + (from ? 'الشقق من ' + fmt(from) + ' جنيه' : 'بيبدأ من ' + fmt(o.startingPrice) + ' جنيه') +
+          (o.pricePerSqm ? '، وأقل سعر للمتر حوالي ' + fmt(o.pricePerSqm) + ' جنيه' : '') +
+          (o.finishings && o.finishings.length ? '، والوحدات ' + o.finishings.map(function (f) { return FINISHING_AR[f] || f; }).join(' أو ') : '');
+      }).join('. ') + '.',
+    });
+  }
+  return out;
+}
+
+/** New V5 questions first (spec order), then the existing generated ones.
+ * keywordFaqs projects: the search-phrase questions replace the generic price,
+ * unit-type, payment-plan and two-project comparison ones. */
 function projectFaqs(p) {
-  var faqs = [];
+  var faqs = p.keywordFaqs ? keywordFaqsAr(p) : [];
   if (isCoreShell(p)) {
     faqs.push({
       q: p.finishingCostNote ? 'يعني إيه كور آند شل؟ والتشطيب بيتكلف كام؟' : 'يعني إيه كور آند شل؟',
@@ -805,7 +955,7 @@ function projectFaqs(p) {
       ' المقدم بيبدأ من ' + p.paymentPlan.downPct + '% والتقسيط لحد ' + yearsAr(p.paymentPlan.years) +
       '، وتقدر تجرّب بنفسك في حاسبة "تقدر تدفع كام في الشهر؟" على الصفحة.',
   });
-  var other = nearestSameArea(p);
+  var other = p.keywordFaqs ? null : nearestSameArea(p);
   if (other) {
     faqs.push({
       q: 'إيه الفرق بين ' + p.nameAr + ' و' + other.nameAr + '؟',
@@ -817,7 +967,10 @@ function projectFaqs(p) {
     a: 'أيوه. فريقنا بيتابع معاك أونلاين من الحجز لحد التعاقد، والتعاقد ممكن يتم بتوكيل.',
   });
   // Hand-written, project-specific questions (projects-data.js → extraFaqs), after the generated V5 ones.
-  return faqs.concat(p.extraFaqs || [], p.faqs);
+  var base = p.keywordFaqs
+    ? p.faqs.filter(function (f) { return f.q.indexOf('أين يقع') === 0 || f.q.indexOf('هل ') === 0; })
+    : p.faqs;
+  return faqs.concat(p.extraFaqs || [], base);
 }
 
 function faqSectionMarkup(faqs) {
@@ -2179,7 +2332,7 @@ var english = require('./build-en')({
   PHONE_NUMBER: PHONE_NUMBER, OG_DEFAULT_IMAGE: OG_DEFAULT_IMAGE,
   fmt: fmt, escapeHtml: escapeHtml, uniq: uniq, findImage: findImage, thumbFor: thumbFor, cardImage: cardImage, srcsetAttr: srcsetAttr, UNIT_SIZES: UNIT_SIZES, GALLERY_SIZES: GALLERY_SIZES, imageSize: imageSize, mediaSlot: mediaSlot,
   groupsAreaRange: groupsAreaRange, budgetPresets: budgetPresets, roundBudget: roundBudget, pricingYear: pricingYear,
-  pageContextScript: pageContextScript, isCommercial: isCommercial, isCoreShell: isCoreShell, onlyCoreShell: onlyCoreShell, jsonLd: jsonLd, faqJsonLd: faqJsonLd, ogTagsMarkup: ogTagsMarkup, ogImageUrl: ogImageUrl,
+  pageContextScript: pageContextScript, latestMovementArticle: latestMovementArticle, isCommercial: isCommercial, isCoreShell: isCoreShell, onlyCoreShell: onlyCoreShell, jsonLd: jsonLd, faqJsonLd: faqJsonLd, ogTagsMarkup: ogTagsMarkup, ogImageUrl: ogImageUrl,
   bakeContactLinks: bakeContactLinks, assetUrl: assetUrl, writeIfChanged: writeIfChanged, areaUrl: areaUrl, heroPreload: heroPreload,
 });
 // Articles (/articles/, /en/articles/) — content in tools/articles.js.

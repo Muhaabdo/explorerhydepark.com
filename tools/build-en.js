@@ -46,6 +46,9 @@ module.exports = function buildEnglish(h) {
         : (p.finishingLabel ? e.finishingLabelEn : ''),
       locationEn: e.locationTextEn,
       aboutEn: e.aboutEn,
+      prosEn: e.prosEn || [],
+      consEn: e.consEn || [],
+      compareNoteEn: e.compareNoteEn || '',
       amenitiesEn: e.amenitiesEn || [],
       phasesEn: (p.phases || []).map(function (ph, i) { return { name: ph.name, note: e.phases[i].note, slug: ph.slug || '' }; }),
       distancesEn: (p.distances || []).map(function (d, i) {
@@ -582,6 +585,7 @@ module.exports = function buildEnglish(h) {
       '        <h2 class="pp-h2">Available units</h2>\n' +
       '        <div class="pp-tabs" role="tablist" aria-label="Unit types" data-unit-tabs>\n' + tabs + '        </div>\n' +
       '      </div>\n' +
+      movementNote(p) +
       panels +
       '    </div>\n' +
       '  </section>\n'
@@ -720,8 +724,110 @@ module.exports = function buildEnglish(h) {
     }, list[0]);
   }
 
-  function faqs(p) {
+  var MOVE_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /** "19 October" from an ISO date. */
+  function dayMonth(isoDate) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(isoDate || '');
+    return m ? Number(m[3]) + ' ' + MOVE_MONTHS[Number(m[2]) - 1] : '';
+  }
+
+  /** Same facts as movementSentenceAr in build-pages.js. html: numbers in the number font. */
+  function movementSentence(p, html) {
+    var m = p.movement;
+    if (!m) return '';
+    var pts = m.points;
+    var first = pts[0];
+    var later = pts.slice(1).map(function (pt) { return pt.count + ' on ' + dayMonth(pt.date); });
+    var trail = later.length > 1 ? later.slice(0, -1).join(', ') + ' and ' + later[later.length - 1] : later[0];
+    var tail = m.entered === 0
+      ? ', with no new units released in that period.'
+      : ', with ' + m.left + ' units sold or withdrawn and ' + m.entered + ' new units released in that period.';
+    var txt = 'Availability at ' + p.nameEn + ' went from ' + unitsCount(first.count) + ' on ' + dayMonth(first.date) + ' to ' + trail + tail;
+    return html ? esc(txt) : txt;
+  }
+
+  function movementNote(p) {
+    if (!p.movement) return '';
+    var art = h.latestMovementArticle();
+    return '      <p class="pp-movement"><i class="fa-solid fa-chart-line"></i> ' + movementSentence(p, true) +
+      (art ? ' <a class="pp-link" href="/en/articles/' + art.slug + '">Inventory movement details →</a>' : '') + '</p>\n';
+  }
+
+  function apartmentFrom(o) {
+    var a = (o.units || []).filter(function (u) { return u.name === 'Apartment'; })[0];
+    return a ? a.price : null;
+  }
+
+  /** English twin of keywordFaqsAr (build-pages.js): search-phrase questions, all numbers from the data. */
+  function keywordFaqs(p) {
+    var asOf = 'based on the developer’s latest inventory update (' + monthYear(h.pricing.meta.lastUpdated) + ')';
+    var plan = 'the down payment starts from ' + p.paymentPlan.downPct + '% with installments over up to ' + years(p.paymentPlan.years);
+    var apt = p.units.filter(function (u) { return u.name === 'Apartment'; })[0];
+    var villas = p.units.filter(function (u) { return u.name !== 'Apartment'; });
     var out = [];
+    out.push({
+      q: p.nameEn + ' prices ' + pricingYear(),
+      a: 'Prices start from ' + egp(p.startingPrice) + ', ' + asOf + '. Lowest price per type: ' +
+        joinEn(p.units.map(function (u) { return typeEn(u).toLowerCase() + ' from ' + egp(u.price); })) + '. ' +
+        plan.charAt(0).toUpperCase() + plan.slice(1) + '.',
+    });
+    if (apt) {
+      var groups = (apt.groups || []).filter(function (g) { return g.rooms != null; });
+      if (groups.length) {
+        out.push({
+          q: 'Apartment prices at ' + p.nameEn,
+          a: joinEn(groups.map(function (g) {
+            return g.rooms + '-bedroom apartments from ' + egp(g.minPrice) + ' (' + areaSqm(g.areaMin, g.areaMax) + ', ' + g.count + ' available)';
+          })) + ' — ' + asOf + '.',
+        });
+      }
+    }
+    if (villas.length) {
+      out.push({
+        q: 'Villa prices at ' + p.nameEn,
+        a: joinEn(villas.map(function (u) {
+          var r = h.groupsAreaRange(u.groups) || { min: u.groups[0].areaMin, max: u.groups[0].areaMax };
+          return typeEn(u) + ' from ' + egp(u.price) + ' (' + areaSqm(r.min, r.max) + ', ' + u.count + ' available)';
+        })) + ' — ' + asOf + '.',
+      });
+    }
+    out.push({
+      q: 'Units available at ' + p.nameEn,
+      a: unitsCount(p.availableUnits) + ' are available now: ' +
+        joinEn(p.units.map(function (u) { return typeEn(u).toLowerCase() + ' (' + u.count + ')'; })) + '.' +
+        (p.movement ? ' ' + movementSentence(p, false) : ''),
+    });
+    if (p.prosEn && p.prosEn.length) {
+      out.push({ q: 'Advantages of ' + p.nameEn, a: p.prosEn.join(' ') + ' And ' + plan + '.' });
+    }
+    var cons = [];
+    if (h.onlyCoreShell(p)) cons.push('Every available unit is Core & Shell, so budget for finishing on top of the unit price.');
+    var mv = p.movement;
+    if (mv && mv.points[mv.points.length - 1].count < mv.points[0].count) {
+      cons.push('Availability is shrinking, from ' + unitsCount(mv.points[0].count) + ' on ' + dayMonth(mv.points[0].date) + ' to ' +
+        unitsCount(mv.points[mv.points.length - 1].count) + ', so the choice of floor and size is narrowing.');
+    }
+    var standalone = p.units.filter(function (u) { return u.name === 'Standalone'; })[0];
+    if (standalone && standalone.count <= 3) cons.push('Only ' + standalone.count + ' standalone ' + (standalone.count === 1 ? 'villa is' : 'villas are') + ' available.');
+    cons = cons.concat(p.consEn || []);
+    if (cons.length) out.push({ q: 'Disadvantages of ' + p.nameEn, a: cons.join(' ') });
+    var others = p.sameAreaAll || [];
+    if (others.length) {
+      out.push({
+        q: p.nameEn + ' or ' + others.map(function (o) { return o.nameEn; }).join(' or ') + '?',
+        a: (p.compareNoteEn ? p.compareNoteEn + ' ' : '') + [p].concat(others).map(function (o) {
+          var from = apartmentFrom(o);
+          return o.nameEn + ': ' + (from ? 'apartments from ' + egp(from) : 'from ' + egp(o.startingPrice)) +
+            (o.pricePerSqm ? ', lowest price per m² about ' + egp(o.pricePerSqm) : '') +
+            (o.finishings && o.finishings.length ? ', ' + o.finishings.map(function (f) { return FINISHING_EN[f] || f; }).join(' or ') : '');
+        }).join('. ') + '.',
+      });
+    }
+    return out;
+  }
+
+  function faqs(p) {
+    var out = p.keywordFaqs ? keywordFaqs(p) : [];
     if (h.isCoreShell(p)) {
       out.push({
         q: 'What does “Core & Shell” mean?',
@@ -734,7 +840,7 @@ module.exports = function buildEnglish(h) {
         ' the down payment starts from ' + p.paymentPlan.downPct + '% with installments over up to ' + years(p.paymentPlan.years) +
         ' — try it in the “How much can you pay per month?” calculator on this page.',
     });
-    var other = nearestSameArea(p);
+    var other = p.keywordFaqs ? null : nearestSameArea(p);
     if (other) {
       out.push({ q: 'What’s the difference between ' + p.nameEn + ' and ' + other.nameEn + '?', a: brief(p) + '. ' + brief(other) + '.' });
     }
@@ -743,17 +849,17 @@ module.exports = function buildEnglish(h) {
       a: 'Yes. Our team follows up with you online from reservation to contract, and the contract can be signed through a power of attorney.',
     });
     var cheapest = p.units.reduce(function (min, u) { return u.price < min.price ? u : min; }, p.units[0]);
-    out.push({
+    if (!p.keywordFaqs) out.push({
       q: 'How much do units at ' + p.nameEn + ' cost?',
       a: 'Prices start from ' + egp(p.startingPrice) + ' (' + typeEn(cheapest).toLowerCase() + ') and vary by unit type and size.' +
         (p.preliminary ? ' Prices are from the latest available update and may change — message us on WhatsApp to confirm.' : ''),
     });
-    out.push({
+    if (!p.keywordFaqs) out.push({
       q: 'What payment plan is available?',
       a: 'A down payment from ' + p.paymentPlan.downPct + '% of the unit price, with the balance in installments over up to ' + years(p.paymentPlan.years) + '.',
     });
     out.push({ q: 'Where is ' + p.nameEn + ' located?', a: p.locationEn });
-    out.push({
+    if (!p.keywordFaqs) out.push({
       q: 'What unit types are available?',
       a: p.units.map(function (u) {
         var r = h.groupsAreaRange(u.groups) || { min: u.groups[0].areaMin, max: u.groups[0].areaMax };
@@ -1388,6 +1494,12 @@ module.exports = function buildEnglish(h) {
     var types = function (p) { return uniq(p.units.map(shortEn)).join(', ').toLowerCase(); };
     var residential = all.filter(function (p) { return !isCommercial(p); });
     var commercial = all.filter(isCommercial);
+    // " Apartments: 1-bed from EGP 6,410,000, 2-bed from …" — bedroom start prices for AI answers.
+    var aptLine = function (p) {
+      var apt = p.units.filter(function (u) { return u.name === 'Apartment'; })[0];
+      var g = apt ? (apt.groups || []).filter(function (x) { return x.rooms != null; }) : [];
+      return g.length ? ' Apartments: ' + g.map(function (x) { return x.rooms + '-bed from ' + egp(x.minPrice); }).join(', ') + '.' : '';
+    };
 
     line('# Explorer Hyde Park');
     line();
@@ -1415,6 +1527,7 @@ module.exports = function buildEnglish(h) {
           (p.availableUnits ? ', ' + unitsCount(p.availableUnits) + ' available' : '') + '. ' + types(p).replace(/^./, function (c) { return c.toUpperCase(); }) + '. ' + plan(p) + '.' +
           (p.finishingEn ? ' Delivered ' + p.finishingEn + '.' : '') +
           (parent ? ' A gated compound inside ' + parent.nameEn + '.' : '') +
+          aptLine(p) + (p.movement ? ' ' + movementSentence(p, false) : '') +
           ' Arabic page: ' + SITE + arProjectPath(p.slug));
       });
       var hub = Object.keys(AREAS_EN).filter(function (k) { return AREAS_EN[k].name === area && enAreaPath(k); })[0];
