@@ -141,7 +141,7 @@ module.exports = function buildEnglish(h) {
         rows.push({
           unit: u,
           group: g,
-          title: isApt ? bedrooms(g.rooms) : typeEn(u),
+          title: isApt ? g.rooms + '-bedroom apartment' : typeEn(u),
           calcName: isApt ? g.rooms + '-bedroom apartment' : typeEn(u),
           interest: isApt ? 'a ' + g.rooms + '-bedroom apartment' : 'a ' + typeEn(u).toLowerCase(),
           rooms: isApt ? g.rooms : null,
@@ -415,7 +415,7 @@ module.exports = function buildEnglish(h) {
       '      <div class="pp-hero__shade"></div>\n' +
       '      <div class="pp-hero__text">\n' +
       badge +
-      '        <h1 class="pp-hero__title">' + esc(p.nameEn) + '</h1>\n' +
+      '        <h1 class="pp-hero__title">' + esc(p.nameEn + ' ' + (p.areaDetailEn || p.areaEn)) + '</h1>\n' +
       '        <p class="pp-hero__sub">' + esc(subtitle) + '</p>\n' +
       '      </div>\n' +
       '    </div>\n' +
@@ -515,7 +515,7 @@ module.exports = function buildEnglish(h) {
     return (
       '  <section class="pp-section pp-section--gray" id="gallery" data-gallery>\n' +
       '    <div class="pp-wrap">\n' +
-      '      <h2 class="pp-h2">Project photos</h2>\n' +
+      '      <h2 class="pp-h2">' + esc(p.nameEn) + ' photos</h2>\n' +
       '      <div class="pp-gallery__body">\n' +
       '        <div class="pp-gallery__main">\n' +
       '          <img src="/' + imgs[0] + '"' + h.srcsetAttr(imgs[0], '/', h.GALLERY_SIZES) + ' alt="' + esc(alt(1)) + '" loading="lazy" decoding="async" data-gallery-main>\n' +
@@ -582,7 +582,7 @@ module.exports = function buildEnglish(h) {
       '  <section class="pp-section pp-section--gray pp-units-section" id="units">\n' +
       '    <div class="pp-wrap">\n' +
       '      <div class="pp-units__head">\n' +
-      '        <h2 class="pp-h2">Available units</h2>\n' +
+      '        <h2 class="pp-h2">' + esc(p.nameEn) + ' units for sale & prices</h2>\n' +
       '        <div class="pp-tabs" role="tablist" aria-label="Unit types" data-unit-tabs>\n' + tabs + '        </div>\n' +
       '      </div>\n' +
       movementNote(p) +
@@ -631,8 +631,8 @@ module.exports = function buildEnglish(h) {
       '  <section class="pp-section pp-calc-section" id="calc" data-reverse-calc data-down-pct="' + p.paymentPlan.downPct + '" data-months="' + months + '" data-project="' + esc(p.nameEn) + '">\n' +
       '    <div class="pp-wrap pp-calc">\n' +
       '      <div class="pp-calc__inputs">\n' +
-      '        <h2 class="pp-h2">How much can you pay per month?</h2>\n' +
-      '        <p class="pp-lede">Pick a comfortable monthly installment and we’ll show the down payment each unit needs.</p>\n' +
+      '        <h2 class="pp-h2">' + esc(p.nameEn) + ' payment plan: ' + p.paymentPlan.downPct + '% down, ' + years(p.paymentPlan.years) + '</h2>\n' +
+      '        <p class="pp-lede"><strong>How much can you pay per month?</strong> Pick a comfortable monthly installment and we’ll show the down payment each unit needs.</p>\n' +
       '        <div class="pp-budgets">\n' + chips + '        </div>\n' +
       '        <label class="pp-custom" data-calc-custom hidden>Enter the monthly installment that suits you\n' +
       '          <span class="pp-custom__box"><input type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 85000" data-calc-input><span>EGP / month</span></span>\n' +
@@ -681,7 +681,7 @@ module.exports = function buildEnglish(h) {
     return (
       '  <section class="pp-section">\n' +
       '    <div class="pp-wrap">\n' +
-      '      <h2 class="pp-h2">Amenities & services</h2>\n' +
+      '      <h2 class="pp-h2">' + esc(p.nameEn) + ' amenities & services</h2>\n' +
       '      <ul class="pp-chipset">\n' +
       p.amenitiesEn.map(function (a) { return '        <li>' + esc(a) + '</li>\n'; }).join('') +
       '      </ul>\n' +
@@ -838,7 +838,7 @@ module.exports = function buildEnglish(h) {
       q: 'If I pay a bigger down payment, will the installment go down?',
       a: 'Yes. The monthly installment is calculated on the balance after the down payment, so a bigger down payment means a smaller installment. At ' + p.nameEn +
         ' the down payment starts from ' + p.paymentPlan.downPct + '% with installments over up to ' + years(p.paymentPlan.years) +
-        ' — try it in the “How much can you pay per month?” calculator on this page.',
+        ' — try it in the installment calculator in the payment plan section on this page.',
     });
     var other = p.keywordFaqs ? null : nearestSameArea(p);
     if (other) {
@@ -874,11 +874,11 @@ module.exports = function buildEnglish(h) {
     return out;
   }
 
-  function faqSection(list) {
+  function faqSection(list, heading) {
     return (
       '  <section class="pp-section" id="faq">\n' +
       '    <div class="pp-wrap">\n' +
-      '      <h2 class="pp-h2">Questions before you decide</h2>\n' +
+      '      <h2 class="pp-h2">' + esc(heading || 'Questions before you decide') + '</h2>\n' +
       '      <div class="pp-faq">\n' +
       list.map(function (f, i) {
         return '        <details class="pp-faq__item"' + (i === 0 ? ' open' : '') + '>\n' +
@@ -1061,7 +1061,7 @@ module.exports = function buildEnglish(h) {
         calc(p) + '\n' +
         location(p) + '\n' +
         '  <div class="pp-pair pp-pair--amenities">\n' + amenities(p) + trust() + '  </div>\n\n' +
-        '  <div class="pp-pair pp-pair--faq">\n' + faqSection(list) + lead(p) + '  </div>\n\n' +
+        '  <div class="pp-pair pp-pair--faq">\n' + faqSection(list, p.nameEn + ' FAQs') + lead(p) + '  </div>\n\n' +
         compare(p) + '\n',
       after: stickyBar(p) + '\n',
     });

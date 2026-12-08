@@ -600,7 +600,7 @@ function unitRows(p) {
       rows.push({
         unit: u,
         group: g,
-        title: isApt ? roomsAr(g.rooms) : u.nameAr,
+        title: isApt ? 'شقة ' + roomsAr(g.rooms) : u.nameAr,
         calcName: isApt ? 'شقة ' + roomsAr(g.rooms) : u.nameAr,
         interest: isApt ? 'بشقة ' + roomsAr(g.rooms) : 'ب' + u.nameAr,
         rooms: isApt ? g.rooms : null,
@@ -667,7 +667,7 @@ function unitsSectionMarkup(p) {
     '  <section class="pp-section pp-section--gray pp-units-section" id="units">\n' +
     '    <div class="pp-wrap">\n' +
     '      <div class="pp-units__head">\n' +
-    '        <h2 class="pp-h2">الوحدات المتاحة</h2>\n' +
+    '        <h2 class="pp-h2">وحدات للبيع في ' + escapeHtml(p.nameAr) + ' وأسعارها</h2>\n' +
     '        <div class="pp-tabs" role="tablist" aria-label="أنواع الوحدات" data-unit-tabs>\n' + tabs + '        </div>\n' +
     '      </div>\n' +
     movementNoteAr(p) +
@@ -746,8 +746,8 @@ function calcSectionMarkup(p) {
     // display: contents and the note is ordered last (same as before).
     '    <div class="pp-wrap pp-calc">\n' +
     '      <div class="pp-calc__inputs">\n' +
-    '        <h2 class="pp-h2">تقدر تدفع كام في الشهر؟</h2>\n' +
-    '        <p class="pp-lede">اختار القسط المريح ليك، وهنقولك محتاج مقدم قد إيه لكل وحدة.</p>\n' +
+    '        <h2 class="pp-h2">خطة سداد ' + escapeHtml(p.nameAr) + ': مقدم ' + p.paymentPlan.downPct + '% وتقسيط ' + yearsAr(p.paymentPlan.years) + '</h2>\n' +
+    '        <p class="pp-lede"><strong>تقدر تدفع كام في الشهر؟</strong> اختار القسط المريح ليك، وهنقولك محتاج مقدم قد إيه لكل وحدة.</p>\n' +
     '        <div class="pp-budgets">\n' + chips + '        </div>\n' +
     '        <label class="pp-custom" data-calc-custom hidden>اكتب القسط الشهري اللي يناسبك\n' +
     '          <span class="pp-custom__box"><input type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 85000" data-calc-input><span>جنيه / شهر</span></span>\n' +
@@ -810,7 +810,7 @@ function amenitiesSectionMarkup(p) {
   return (
     '  <section class="pp-section">\n' +
     '    <div class="pp-wrap">\n' +
-    '      <h2 class="pp-h2">المميزات والخدمات</h2>\n' +
+    '      <h2 class="pp-h2">مميزات وخدمات ' + escapeHtml(p.nameAr) + '</h2>\n' +
     '      <ul class="pp-chipset">\n' +
     p.amenities.map(function (a) { return '        <li>' + escapeHtml(a) + '</li>\n'; }).join('') +
     '      </ul>\n' +
@@ -953,7 +953,7 @@ function projectFaqs(p) {
     q: 'لو دفعت مقدم أكبر، القسط هيقل؟',
     a: 'أيوه. القسط الشهري بيتحسب على الباقي بعد المقدم، فكل ما المقدم يزيد القسط بيقل. في ' + p.nameAr +
       ' المقدم بيبدأ من ' + p.paymentPlan.downPct + '% والتقسيط لحد ' + yearsAr(p.paymentPlan.years) +
-      '، وتقدر تجرّب بنفسك في حاسبة "تقدر تدفع كام في الشهر؟" على الصفحة.',
+      '، وتقدر تجرّب بنفسك في حاسبة القسط في قسم خطة السداد على الصفحة.',
   });
   var other = p.keywordFaqs ? null : nearestSameArea(p);
   if (other) {
@@ -973,11 +973,11 @@ function projectFaqs(p) {
   return faqs.concat(p.extraFaqs || [], base);
 }
 
-function faqSectionMarkup(faqs) {
+function faqSectionMarkup(faqs, heading) {
   return (
     '  <section class="pp-section" id="faq">\n' +
     '    <div class="pp-wrap">\n' +
-    '      <h2 class="pp-h2">أسئلة قبل ما تقرر</h2>\n' +
+    '      <h2 class="pp-h2">' + escapeHtml(heading || 'أسئلة قبل ما تقرر') + '</h2>\n' +
     '      <div class="pp-faq">\n' +
     faqs.map(function (f, i) {
       return (
@@ -1335,7 +1335,7 @@ function heroMarkup(p) {
     '      <div class="pp-hero__shade"></div>\n' +
     '      <div class="pp-hero__text">\n' +
     badge +
-    '        <h1 class="pp-hero__title">' + escapeHtml(p.nameAr) + '</h1>\n' +
+    '        <h1 class="pp-hero__title">' + escapeHtml(p.nameAr + ' ' + (p.areaDetailAr || p.areaAr)) + '</h1>\n' +
     '        <p class="pp-hero__en"><bdi class="en">' + escapeHtml(p.nameEn) + '</bdi></p>\n' +
     '        <p class="pp-hero__sub">' + escapeHtml(subtitle) + '</p>\n' +
     '      </div>\n' +
@@ -1442,7 +1442,7 @@ function galleryMarkup(p) {
   return (
     '  <section class="pp-section pp-section--gray" id="gallery" data-gallery>\n' +
     '    <div class="pp-wrap">\n' +
-    '      <h2 class="pp-h2">صور المشروع</h2>\n' +
+    '      <h2 class="pp-h2">صور ' + escapeHtml(p.nameAr) + '</h2>\n' +
     '      <div class="pp-gallery__body">\n' +
     '        <div class="pp-gallery__main">\n' +
     '          <img src="../' + imgs[0] + '"' + srcsetAttr(imgs[0], '../', GALLERY_SIZES) + ' alt="' + escapeHtml(alt(1)) + '" loading="lazy" decoding="async" data-gallery-main>\n' +
@@ -1622,7 +1622,7 @@ amenitiesSectionMarkup(p) +
 trustSectionMarkup() +
 '  </div>\n\n' +
 '  <div class="pp-pair pp-pair--faq">\n' +
-faqSectionMarkup(faqs) +
+faqSectionMarkup(faqs, 'أسئلة عن ' + p.nameAr + ' قبل ما تقرر') +
 leadSectionMarkup(p) +
 '  </div>\n\n' +
 compareSectionMarkup(p, allMerged) + '\n' +
