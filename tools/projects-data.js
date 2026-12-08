@@ -113,6 +113,16 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    // Search-phrase FAQs — see the note on Hyde Park Central.
+    keywordFaqs: true,
+    prosAr: [
+      'أول مشروع لشركة هايد بارك والمجتمع السكني الرئيسي ليها في القاهرة الجديدة.',
+      'موقعه في التجمع الخامس على شارع التسعين، ودقيقة من هايد بارك سنترال، وحوالي 20 دقيقة من مطار القاهرة.',
+      'جواه نادي Ryze Club، والمطوّر وقّع مع مستشفيات صفا على مجمع طبي يخدم سكان المجتمع.',
+      'جواه كمبوند وان هايد بارك، فالمشتري يقدر يختار بين المرحلتين في نفس المكان.',
+    ],
+    consAr: [],
+    compareNoteAr: 'كلهم في القاهرة الجديدة: نيو كايرو في التجمع الخامس على شارع التسعين، ووان هايد بارك كمبوند مقفول جواه، وسنترال على بُعد دقيقة في التجمع السادس، وتراسيس قدّام الجامعة الألمانية.',
   },
   // Sources (Oct 2026): Abdo (gated compound inside Hyde Park Residential / HP New Cairo); invest-gate.me 8 Sep 2026 launch article (240 feddans, ~8,500 units, 6 towers, 75–377 m², two international schools, rowing lake, internal shuttle, Ryze Club access, travel times); nawy.com/compound/2644 (5% down / 8 years, Core & Shell, Road 90).
   {
@@ -145,6 +155,16 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    // Search-phrase FAQs — see the note on Hyde Park Central.
+    keywordFaqs: true,
+    prosAr: [
+      'كمبوند مقفول جوه هايد بارك نيو كايرو في التجمع الخامس، ومتصل مباشرة بالطريق الدائري الأوسطي.',
+      'جواه مدرستين دوليتين وبحيرة رئيسية للتجديف وشاتل داخلي، وسكانه بيستخدموا نادي Ryze Club.',
+      'حوالي 10 دقايق من الجامعة الأمريكية و12 دقيقة من العاصمة الإدارية الجديدة.',
+      'فيه اختيارات كتير: شقق ودوبلكس وسكاي فيلا وجاردن فيلا وتاون هاوس وتوين هاوس وفيلات مستقلة.',
+    ],
+    consAr: [],
+    compareNoteAr: 'وان هايد بارك كمبوند مقفول جوه هايد بارك نيو كايرو، يعني نفس المجتمع ونفس نادي Ryze Club. سنترال على بُعد دقيقة في التجمع السادس، وتراسيس قدّام الجامعة الألمانية على طريق السخنة القديم.',
   },
   // Sources (Oct 2026): nawy.com/compound/2583-hyde-park-terraces (102 acres, Old Sokhna × Talaat Harb, in front of GUC, next to HP Views, 85% open); zawya.com (East Cairo portfolio).
   {

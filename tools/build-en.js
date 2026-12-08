@@ -784,7 +784,7 @@ module.exports = function buildEnglish(h) {
     }
     if (villas.length) {
       out.push({
-        q: 'Villa prices at ' + p.nameEn,
+        q: (villas.some(function (u) { return u.name === 'Duplex'; }) ? 'Villa and duplex prices at ' : 'Villa prices at ') + p.nameEn,
         a: joinEn(villas.map(function (u) {
           var r = h.groupsAreaRange(u.groups) || { min: u.groups[0].areaMin, max: u.groups[0].areaMax };
           return typeEn(u) + ' from ' + egp(u.price) + ' (' + areaSqm(r.min, r.max) + ', ' + u.count + ' available)';

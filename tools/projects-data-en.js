@@ -49,6 +49,13 @@ module.exports = {
     metaDescription: '',
     finishingLabelEn: 'Core & Shell',
     locationTextEn: 'Hyde Park New Cairo is in the 5th Settlement, New Cairo, on Road 90, one minute from Hyde Park Central.',
+    prosEn: [
+      'It is Hyde Park Developments’ first project and the brand’s flagship community in New Cairo.',
+      'It sits in the 5th Settlement on Road 90, one minute from Hyde Park Central and about 20 minutes from Cairo Airport.',
+      'Ryze Club is inside the community, and the developer has signed with Safa Hospitals to build a medical complex for residents.',
+      'One Hyde Park is a gated compound inside it, so buyers can choose between the two in the same place.',
+    ],
+    compareNoteEn: 'All of them are in New Cairo: Hyde Park New Cairo is in the 5th Settlement on Road 90, One Hyde Park is a gated compound inside it, Hyde Park Central is one minute away in the 6th Settlement, and Hyde Park Terraces faces the German University.',
     aboutEn: 'Hyde Park New Cairo is Hyde Park Developments’ first project and the brand’s flagship community in New Cairo. It is home to Ryze Club, which also serves residents of the newer projects nearby, and the developer has signed with Safa Hospitals to build a medical complex for the community.',
     phases: [
       { note: 'A gated compound inside Hyde Park New Cairo, launched in September 2026 with apartments, duplexes, sky villas and villas.' },
@@ -69,6 +76,13 @@ module.exports = {
     metaDescription: '',
     finishingLabelEn: 'Core & Shell',
     locationTextEn: 'One Hyde Park is in the 5th Settlement, New Cairo, inside the Hyde Park New Cairo community, with direct access to the Middle Ring Road.',
+    prosEn: [
+      'It is a gated compound inside Hyde Park New Cairo in the 5th Settlement, with direct access to the Middle Ring Road.',
+      'It has two international schools, a main lake for rowing and an internal shuttle, and residents use Ryze Club.',
+      'It is about 10 minutes from the American University in Cairo and 12 minutes from the New Administrative Capital.',
+      'There is a wide choice of homes: apartments, duplexes, sky villas, garden villas, townhouses, twin houses and standalone villas.',
+    ],
+    compareNoteEn: 'One Hyde Park is a gated compound inside Hyde Park New Cairo, so it shares the same community and Ryze Club. Hyde Park Central is one minute away in the 6th Settlement, and Hyde Park Terraces faces the German University on the Old Sokhna Road.',
     aboutEn: 'One Hyde Park is a gated compound inside Hyde Park New Cairo, launched by Hyde Park Developments in September 2026 on about 240 feddans with around 8,500 homes. It has 6 towers described as the tallest in the 5th Settlement, plus apartments, duplexes, sky villas, garden villas, townhouses, twin houses and standalone villas from 75 to 377 m². Services include two international schools, a main lake for rowing and an internal shuttle, and residents use Ryze Club in Hyde Park New Cairo.',
     phases: [],
     amenitiesEn: ['Rowing lake', 'Two international schools', 'Green spaces', 'Internal shuttle', 'Retail & services', 'Ryze Club access', 'Security'],

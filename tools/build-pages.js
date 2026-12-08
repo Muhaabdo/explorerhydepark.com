@@ -896,7 +896,7 @@ function keywordFaqsAr(p) {
   }
   if (villas.length) {
     out.push({
-      q: 'أسعار الفيلات في ' + p.nameAr,
+      q: 'أسعار الفيلات' + (villas.some(function (u) { return u.name === 'Duplex'; }) ? ' والدوبلكس' : '') + ' في ' + p.nameAr,
       a: listAr(villas.map(function (u) {
         return u.nameAr + ' من ' + fmt(u.price) + ' جنيه (' + u.area + '، متاح ' + unitsCountAr(u.count) + ')';
       })) + '. ' + asOf + '.',
