@@ -35,6 +35,9 @@
  *     with `slug` (a project of its own on the site) links to that page.
  *   parentSlug: this project sits inside another one (One Hyde Park → Hyde Park
  *     New Cairo) — adds it to the breadcrumb and a linked line in the overview.
+ *   altNames: other spellings people search with (schema alternateName on both pages).
+ *   keywordFaqs / prosAr / consAr / compareNoteAr / placeWordAr ('قرية' for Sea Shore,
+ *     default 'كمبوند'): search-phrase FAQs, prices and counts generated (build-pages.js).
  *   kind: 'commercial' for offices / clinics — own group on the homepage, kept
  *     out of the residential comparisons and area hubs, business-oriented form.
  */
@@ -82,6 +85,14 @@ module.exports = [
     ],
     consAr: [],
     compareNoteAr: 'كلهم في القاهرة الجديدة: سنترال في التجمع السادس على الدائري الأوسطي، ووان هايد بارك كمبوند مقفول جوه هايد بارك نيو كايرو.',
+    altNames: [
+      'سنترال هايد بارك',
+      'هايد بارك سينترال',
+      'Central Hyde Park',
+    ],
+    extraFaqs: [
+      { q: 'هايد بارك سنترال وسنترال هايد بارك نفس المشروع؟', a: 'أيوه، نفس الكمبوند. اسمه الرسمي هايد بارك سنترال، وبيتكتب كمان "سنترال هايد بارك" أو "هايد بارك سينترال"، وهو من مشاريع شركة هايد بارك للتطوير العقاري في التجمع السادس بالقاهرة الجديدة.' },
+    ],
   },
   // Sources (Oct 2026): followict.news (HP New Cairo = company's first project), zawya.com One Hyde Park release (Ryze Club inside HP New Cairo), Amin Serag LinkedIn post (Safa Hospitals medical plex); nawy.com/compound/38-hyde-park (Road 90, airport 20 min).
   {
@@ -194,6 +205,13 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    keywordFaqs: true,
+    prosAr: [
+      'موقعه عند تقاطع طريق السخنة القديم مع طريق طلعت حرب، قدّام الجامعة الألمانية مباشرة وجنب هايد بارك فيوز.',
+      'المشروع على حوالي 102 فدان، وحوالي 85% من مساحته لاندسكيب ومساحات مفتوحة.',
+      'مخصص للتاون هاوس والفيلات المستقلة، بتصميم معتمد على التراسات المفتوحة.',
+    ],
+    compareNoteAr: 'كلهم في القاهرة الجديدة: تراسيس قدّام الجامعة الألمانية على طريق السخنة القديم ومخصص للفيلات، ونيو كايرو في التجمع الخامس على شارع التسعين، ووان هايد بارك كمبوند مقفول جوه نيو كايرو، وسنترال في التجمع السادس على الدائري الأوسطي.',
   },
   // Sources (Oct 2026): invest-gate.me Signature launch article (Tawny + Garden Lakes earlier in West Cairo); nawy.com/ar/compound/384 (31 feddans, in front of Gezira Club, minutes to landmarks).
   {
@@ -231,6 +249,17 @@ module.exports = [
       { q: 'إيه مشاريع هايد بارك القريبة من تاوني؟', a: 'تاوني وجاردن ليكس أول مشروعين لهايد بارك في غرب القاهرة، وبعدهم جه سيجنتشر جنب جاردن ليكس. التلاتة في 6 أكتوبر في نفس المنطقة حوالين نادي الجزيرة، فتقدر تقارن بينهم في الأسعار وأنواع الوحدات قبل ما تقرر.' },
     ],
     finishingCostNote: '',
+    keywordFaqs: true,
+    prosAr: [
+      'قدّام نادي الجزيرة مباشرة في قلب 6 أكتوبر، و3 دقايق من مول مصر ومدرسة الألسن.',
+      'مخصص للتاون هاوس والتوين هاوس والفيلات المستقلة، على حوالي 31 فدان.',
+      'من أول مشروعين لهايد بارك في غرب القاهرة مع جاردن ليكس.',
+    ],
+    consAr: [
+      'المشروع مش موجود في آخر تقرير مخزون من المطوّر، فالأسعار المعروضة آخر أسعار وصلتنا ولازم تتأكد منها.',
+      'مفيهوش شقق.',
+    ],
+    compareNoteAr: 'التلاتة في 6 أكتوبر حوالين نادي الجزيرة: تاوني فيلات بس، وجاردن ليكس وسيجنتشر فيهم شقق وفيلات.',
   },
   // Sources (Oct 2026): invest-gate.me 'Final Phase of Garden Lakes' (Park Residences, 85/15, near Gezira Club & Mall of Arabia); nawy.com blog (10 min from Juhayna Square); nawy.com/compound/798-garden-lakes (minutes to landmarks).
   {
@@ -264,6 +293,14 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    keywordFaqs: true,
+    prosAr: [
+      'من أكبر مشاريع هايد بارك في غرب القاهرة، ومتصمم حوالين بحيرات صناعية.',
+      'حوالي 85% من الأرض لاندسكيب ومساحات مفتوحة و15% بس مباني.',
+      '5 دقايق من محور 26 يوليو وطريق القاهرة الإسكندرية الصحراوي، و3 دقايق من مدرسة الألسن.',
+      'آخر مراحله بارك ريزيدنسز، حوالين حديقة مركزية وبحيرة.',
+    ],
+    compareNoteAr: 'التلاتة في 6 أكتوبر حوالين نادي الجزيرة: جاردن ليكس متصمم حوالين بحيرات صناعية، وسيجنتشر جنبه حوالين حديقة مركزية 15 فدان، وتاوني فيلات بس.',
   },
   // Sources (Oct 2026): invest-gate.me 'Hyde Park Signature' launch (≈910 units, 15-feddan park, next to Gezira Club, minutes from GEM); nawy.com/compound/1793 (next to Garden Lakes, near Tawny, Mall of Arabia).
   {
@@ -294,6 +331,13 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    keywordFaqs: true,
+    prosAr: [
+      'حوالي 910 وحدة حوالين حديقة مركزية مساحتها 15 فدان، فيها مساحات عمل مفتوحة ومكاتب وخدمات.',
+      'قدّام نادي الجزيرة وجنب جاردن ليكس، ودقايق من المتحف المصري الكبير.',
+      'تالت مشاريع هايد بارك في غرب القاهرة بعد تاوني وجاردن ليكس.',
+    ],
+    compareNoteAr: 'التلاتة في 6 أكتوبر حوالين نادي الجزيرة: سيجنتشر حوالين حديقة مركزية 15 فدان وجنب جاردن ليكس، وجاردن ليكس متصمم حوالين بحيرات صناعية، وتاوني فيلات بس.',
   },
   // Sources (Oct 2026): hapijournal.com 4 Aug 2025 (Waterside launch, 240 feddan, EGP 32.2bn), nawy.com compound page (25+ pools, Shore Ville), nawy.com compound page (landmarks; km marker conflicts 207 vs 214 elsewhere, so none shown), invest-gate.me (Lagoon Town, Shore Residences 2026).
   {
@@ -327,6 +371,14 @@ module.exports = [
     ],
     mapsUrl: '',
     finishingCostNote: '',
+    keywordFaqs: true,
+    placeWordAr: 'قرية',
+    prosAr: [
+      'في رأس الحكمة على طريق الإسكندرية – مطروح الصحراوي، أكتر منطقة عليها طلب واستثمار في الساحل حاليًا.',
+      'القرية على 240 فدان وفيها أكتر من 25 حمام سباحة.',
+      'وحدات مرحلة ووترسايد بتطل على البحيرات الشاطئية.',
+      'فيه اختيارات من الشقق والشاليهات لحد فيلات الشاطئ.',
+    ],
   },
   // Sources (Oct 2026): corporate.nawy.com/compound/198-hyde-park-business-district (Road 90 entrance, link to New Ring Road, ~70% greenery, executive triplex offices, conference centre, piazza, underground parking, 5% / 8 years, ~20 min to the New Capital, next to HydeOut).
   {

@@ -872,15 +872,29 @@ function apartmentFrom(o) {
  * people search ("أسعار كمبوند …", "عيوب كمبوند …"). Every price and count
  * comes from pricing.json / inventory.json / tools/movement, so they update with
  * each availability report; prosAr / consAr / compareNoteAr are hand-written facts. */
+/** Heading words for the non-apartment units: الفيلات / الشاليهات / الدوبلكس. */
+function otherUnitsWordAr(units) {
+  var has = function (re) { return units.some(function (u) { return re.test(u.name); }); };
+  var w = [];
+  if (has(/Chalet/)) w.push('الشاليهات');
+  if (has(/Villa|Standalone|Town|Twin|Quad/)) w.push('الفيلات');
+  if (has(/Duplex/)) w.push('الدوبلكس');
+  return w.join(' و');
+}
+
 function keywordFaqsAr(p) {
-  var asOf = 'حسب آخر تحديث لمخزون المطوّر (' + p.lastUpdatedAr + ')';
+  // Projects missing from the latest availability report keep their last known prices and no counts.
+  var known = p.availableUnits != null;
+  var place = p.placeWordAr || 'كمبوند';
+  var asOf = known ? 'حسب آخر تحديث لمخزون المطوّر (' + p.lastUpdatedAr + ')'
+    : 'دي آخر أسعار وصلتنا من المطوّر وممكن تكون اتغيرت، فأكّد السعر معانا على واتساب';
   var plan = 'المقدم بيبدأ من ' + p.paymentPlan.downPct + '% والتقسيط لحد ' + yearsAr(p.paymentPlan.years);
   var apt = p.units.filter(function (u) { return u.name === 'Apartment'; })[0];
   var villas = p.units.filter(function (u) { return u.name !== 'Apartment'; });
   var out = [];
   out.push({
-    q: 'أسعار كمبوند ' + p.nameAr + ' ' + pricingYear(),
-    a: asOf + '، الأسعار بتبدأ من ' + fmt(p.startingPrice) + ' جنيه. أقل سعر لكل نوع: ' +
+    q: 'أسعار ' + place + ' ' + p.nameAr + ' ' + pricingYear(),
+    a: asOf + '. الأسعار بتبدأ من ' + fmt(p.startingPrice) + ' جنيه. أقل سعر لكل نوع: ' +
       listAr(p.units.map(function (u) { return u.nameAr + ' من ' + fmt(u.price) + ' جنيه'; })) + '. ' + plan + '.',
   });
   if (apt) {
@@ -896,20 +910,20 @@ function keywordFaqsAr(p) {
   }
   if (villas.length) {
     out.push({
-      q: 'أسعار الفيلات' + (villas.some(function (u) { return u.name === 'Duplex'; }) ? ' والدوبلكس' : '') + ' في ' + p.nameAr,
+      q: 'أسعار ' + otherUnitsWordAr(villas) + ' في ' + p.nameAr,
       a: listAr(villas.map(function (u) {
-        return u.nameAr + ' من ' + fmt(u.price) + ' جنيه (' + u.area + '، متاح ' + unitsCountAr(u.count) + ')';
+        return u.nameAr + ' من ' + fmt(u.price) + ' جنيه (' + u.area + (u.count != null ? '، متاح ' + unitsCountAr(u.count) : '') + ')';
       })) + '. ' + asOf + '.',
     });
   }
-  out.push({
+  if (known) out.push({
     q: 'الوحدات المتاحة في ' + p.nameAr,
     a: 'المتاح دلوقتي ' + unitsCountAr(p.availableUnits) + ': ' +
       listAr(p.units.map(function (u) { return u.nameAr + ' (' + u.count + ')'; })) + '.' +
       (p.movement ? ' ' + movementSentenceAr(p, false) : ''),
   });
   if (p.prosAr && p.prosAr.length) {
-    out.push({ q: 'مميزات كمبوند ' + p.nameAr, a: p.prosAr.join(' ') + ' و' + plan + '.' });
+    out.push({ q: 'مميزات ' + place + ' ' + p.nameAr, a: p.prosAr.join(' ') + ' و' + plan + '.' });
   }
   var cons = [];
   if (onlyCoreShell(p)) cons.push('كل الوحدات المتاحة كور آند شل، فلازم تحسب تكلفة التشطيب فوق سعر الوحدة.');
@@ -919,9 +933,9 @@ function keywordFaqsAr(p) {
       unitsCountAr(mv.points[mv.points.length - 1].count) + '، فاختيارات الدور والمساحة بتقل.');
   }
   var standalone = p.units.filter(function (u) { return u.name === 'Standalone'; })[0];
-  if (standalone && standalone.count <= 3) cons.push('الفيلات المستقلة المتاح منها ' + unitsCountAr(standalone.count) + ' بس.');
+  if (standalone && standalone.count != null && standalone.count <= 3) cons.push('الفيلات المستقلة المتاح منها ' + unitsCountAr(standalone.count) + ' بس.');
   cons = cons.concat(p.consAr || []);
-  if (cons.length) out.push({ q: 'عيوب كمبوند ' + p.nameAr, a: cons.join(' ') });
+  if (cons.length) out.push({ q: 'عيوب ' + place + ' ' + p.nameAr, a: cons.join(' ') });
   var others = p.sameAreaAll || [];
   if (others.length) {
     out.push({
@@ -1232,7 +1246,7 @@ function pageJsonLd(p, canonical) {
     about: {
       '@type': 'Place',
       name: p.nameAr,
-      alternateName: p.nameEn,
+      alternateName: [p.nameEn].concat(p.altNames || []),
       address: { '@type': 'PostalAddress', addressLocality: p.areaDetailAr || p.areaAr, addressRegion: p.areaAr, addressCountry: 'EG' },
     },
     publisher: {

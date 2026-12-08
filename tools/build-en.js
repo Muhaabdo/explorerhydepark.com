@@ -49,6 +49,7 @@ module.exports = function buildEnglish(h) {
       prosEn: e.prosEn || [],
       consEn: e.consEn || [],
       compareNoteEn: e.compareNoteEn || '',
+      extraFaqsEn: e.extraFaqsEn || [],
       amenitiesEn: e.amenitiesEn || [],
       phasesEn: (p.phases || []).map(function (ph, i) { return { name: ph.name, note: e.phases[i].note, slug: ph.slug || '' }; }),
       distancesEn: (p.distances || []).map(function (d, i) {
@@ -365,7 +366,7 @@ module.exports = function buildEnglish(h) {
       about: {
         '@type': 'Place',
         name: p.nameEn,
-        alternateName: p.nameAr,
+        alternateName: [p.nameAr].concat(p.altNames || []),
         address: { '@type': 'PostalAddress', addressLocality: p.areaDetailEn || p.areaEn, addressRegion: p.areaEn, addressCountry: 'EG' },
       },
       publisher: {
@@ -759,8 +760,22 @@ module.exports = function buildEnglish(h) {
   }
 
   /** English twin of keywordFaqsAr (build-pages.js): search-phrase questions, all numbers from the data. */
+  /** Heading words for the non-apartment units: villa / chalet / duplex. */
+  function otherUnitsWordEn(units) {
+    var has = function (re) { return units.some(function (u) { return re.test(u.name); }); };
+    var w = [];
+    if (has(/Villa|Standalone|Town|Twin|Quad/)) w.push('villa');
+    if (has(/Chalet/)) w.push('chalet');
+    if (has(/Duplex/)) w.push('duplex');
+    var s = w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w.join('');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
   function keywordFaqs(p) {
-    var asOf = 'based on the developer’s latest inventory update (' + monthYear(h.pricing.meta.lastUpdated) + ')';
+    // Projects missing from the latest availability report keep their last known prices and no counts.
+    var known = p.availableUnits != null;
+    var asOf = known ? 'based on the developer’s latest inventory update (' + monthYear(h.pricing.meta.lastUpdated) + ')'
+      : 'based on the last prices we received from the developer, which may have changed, so confirm on WhatsApp';
     var plan = 'the down payment starts from ' + p.paymentPlan.downPct + '% with installments over up to ' + years(p.paymentPlan.years);
     var apt = p.units.filter(function (u) { return u.name === 'Apartment'; })[0];
     var villas = p.units.filter(function (u) { return u.name !== 'Apartment'; });
@@ -784,14 +799,14 @@ module.exports = function buildEnglish(h) {
     }
     if (villas.length) {
       out.push({
-        q: (villas.some(function (u) { return u.name === 'Duplex'; }) ? 'Villa and duplex prices at ' : 'Villa prices at ') + p.nameEn,
+        q: otherUnitsWordEn(villas) + ' prices at ' + p.nameEn,
         a: joinEn(villas.map(function (u) {
           var r = h.groupsAreaRange(u.groups) || { min: u.groups[0].areaMin, max: u.groups[0].areaMax };
-          return typeEn(u) + ' from ' + egp(u.price) + ' (' + areaSqm(r.min, r.max) + ', ' + u.count + ' available)';
+          return typeEn(u) + ' from ' + egp(u.price) + ' (' + areaSqm(r.min, r.max) + (u.count != null ? ', ' + u.count + ' available' : '') + ')';
         })) + ' — ' + asOf + '.',
       });
     }
-    out.push({
+    if (known) out.push({
       q: 'Units available at ' + p.nameEn,
       a: unitsCount(p.availableUnits) + ' are available now: ' +
         joinEn(p.units.map(function (u) { return typeEn(u).toLowerCase() + ' (' + u.count + ')'; })) + '.' +
@@ -808,7 +823,7 @@ module.exports = function buildEnglish(h) {
         unitsCount(mv.points[mv.points.length - 1].count) + ', so the choice of floor and size is narrowing.');
     }
     var standalone = p.units.filter(function (u) { return u.name === 'Standalone'; })[0];
-    if (standalone && standalone.count <= 3) cons.push('Only ' + standalone.count + ' standalone ' + (standalone.count === 1 ? 'villa is' : 'villas are') + ' available.');
+    if (standalone && standalone.count != null && standalone.count <= 3) cons.push('Only ' + standalone.count + ' standalone ' + (standalone.count === 1 ? 'villa is' : 'villas are') + ' available.');
     cons = cons.concat(p.consEn || []);
     if (cons.length) out.push({ q: 'Disadvantages of ' + p.nameEn, a: cons.join(' ') });
     var others = p.sameAreaAll || [];
@@ -858,6 +873,7 @@ module.exports = function buildEnglish(h) {
       q: 'What payment plan is available?',
       a: 'A down payment from ' + p.paymentPlan.downPct + '% of the unit price, with the balance in installments over up to ' + years(p.paymentPlan.years) + '.',
     });
+    out = out.concat(p.extraFaqsEn || []);
     out.push({ q: 'Where is ' + p.nameEn + ' located?', a: p.locationEn });
     if (!p.keywordFaqs) out.push({
       q: 'What unit types are available?',

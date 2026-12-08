@@ -43,5 +43,7 @@ Abdo (owner) is not a developer: explain in Egyptian Arabic, keep technical term
   (`require('./articles-movement')('<date>', '<slug>')`).
 - Project content: `tools/projects-data.js` (Arabic) and `tools/projects-data-en.js` (English).
   Search-phrase FAQs: `keywordFaqs: true` + `prosAr` / `consAr` / `compareNoteAr`
-  (and the `...En` fields); prices in them are generated.
+  (and the `...En` fields); prices in them are generated. On for every residential project
+  (Business District is commercial and still uses the generic questions). `altNames` → schema
+  `alternateName`. English hand-written questions: `extraFaqsEn` in projects-data-en.js.
 - Always run `node tools/build-pages.js` and commit the regenerated pages with the source change.
