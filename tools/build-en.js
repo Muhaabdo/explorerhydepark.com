@@ -496,7 +496,7 @@ module.exports = function buildEnglish(h) {
       '        <h2 class="pp-h2">' + esc(p.nameEn) + ' at a glance</h2>\n' +
       '        <p class="pp-summary">' + summaryHtml(p) + '</p>\n' +
       '        <p class="pp-byline">' + byline + '</p>\n' +
-      (p.aboutEn ? '        <h3 class="pp-h3">About ' + esc(p.nameEn) + '</h3>\n        <p class="pp-about">' + esc(p.aboutEn) + '</p>\n' : '') +
+      (p.aboutEn ? '        <h3 class="pp-h3">About ' + esc(p.nameEn) + (p.kind === 'commercial' ? '' : p.placeWordAr === 'قرية' ? ' village' : ' compound') + '</h3>\n        <p class="pp-about">' + esc(p.aboutEn) + '</p>\n' : '') +
       (parentOf(p) ? '        <p class="pp-parent">' + esc(p.nameEn) + ' is part of <a class="pp-link" href="' + enProjectPath(parentOf(p).slug) + '">' + esc(parentOf(p).nameEn) +
         '</a> — see ' + esc(parentOf(p).nameEn) + '’s own prices and units →</p>\n' : '') +
       phases +

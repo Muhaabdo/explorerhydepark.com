@@ -1426,7 +1426,7 @@ function overviewMarkup(p) {
     '        <h2 class="pp-h2">' + escapeHtml(p.nameAr) + ' في سطور</h2>\n' +
     '        <p class="pp-summary">' + summaryHtml(p) + '</p>\n' +
     '        <p class="pp-byline">' + byline + '</p>\n' +
-    (p.aboutAr ? '        <h3 class="pp-h3">عن ' + escapeHtml(p.nameAr) + '</h3>\n        <p class="pp-about">' + escapeHtml(p.aboutAr) + '</p>\n' : '') +
+    (p.aboutAr ? '        <h3 class="pp-h3">عن ' + (p.kind === 'commercial' ? '' : (p.placeWordAr || 'كمبوند') + ' ') + escapeHtml(p.nameAr) + '</h3>\n        <p class="pp-about">' + escapeHtml(p.aboutAr) + '</p>\n' : '') +
     (parentOf(p) ? '        <p class="pp-parent">' + escapeHtml(p.nameAr) + ' جزء من <a class="pp-link" href="/projects/' + parentOf(p).slug + '">' + escapeHtml(parentOf(p).nameAr) +
       '</a> — شوف أسعار ووحدات ' + escapeHtml(parentOf(p).nameAr) + ' نفسه ←</p>\n' : '') +
     phasesMarkup(p) +
