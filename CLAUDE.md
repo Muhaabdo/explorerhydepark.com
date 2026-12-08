@@ -28,8 +28,12 @@ Abdo (owner) is not a developer: explain in Egyptian Arabic, keep technical term
    you have checked what the local changes are and he has agreed. Local changes are
    usually unpushed work: merge them into `master` first.
 6. Push the same day. Nothing stays unpushed between sessions.
-7. At the end of a session, update the plan doc ("خطة زيادة الترافيك المجاني") with what
-   was done.
+7. At the end of a session, update the plan doc with what was done. Current plan (from 8 Dec
+   2026): "خطة الترافيك المبسطة" https://claude.ai/artifact/AVJvDrC1YCxD14XGBcjUvP — its
+   "آخر جلسة" section says where the next session starts. The older detailed plan
+   ("خطة زيادة الترافيك المجاني", https://claude.ai/artifact/DVpM6oPMHjjZ7J6vygRYYB) is history.
+8. No type × area pages ("فلل للبيع في هايد بارك القاهرة الجديدة" as its own page): they would
+   compete with the area and project pages. Each keyword has one page (see the plan's keyword map).
 
 ## Data and build
 
